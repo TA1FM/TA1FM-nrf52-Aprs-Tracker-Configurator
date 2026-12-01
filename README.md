@@ -6,7 +6,7 @@
 
 Ana sayfadaki `index.html`, v1.3.0 STABLE firmware ile uyumlu **[birleşik v1.3.0 BETA2 paneline](./BETA/TA1FM_Tracker_Control_Panel_v1.3.0_BETA2.html)** yönlendirir. **BETA2**, panel dosyasının geliştirme sürümüdür; firmware'in **STABLE** durumunu değiştirmez. Panelin kendisine veya çalışan firmware mantığına müdahale edilmemiştir.
 
-**[📦 v1.3.0 STABLE Release ve firmware indirmeleri](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/releases/tag/v1.3.0)** · [Firmware deposu](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker) · [v1.3.0 sürüm notları](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/blob/main/RELEASE_NOTES_V1_3_0_STABLE.md)
+**[📦 v1.3.0 STABLE Release ve firmware indirmeleri](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/releases/tag/v1.3.0)** · [Firmware deposu](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi) · [v1.3.0 sürüm notları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/RELEASE_NOTES_V1_3_0_STABLE.md)
 
 ## Panel Özellikleri
 
@@ -29,19 +29,9 @@ Ana sayfadaki `index.html`, v1.3.0 STABLE firmware ile uyumlu **[birleşik v1.3.
 
 ## Belgeler
 
-- [Türkçe kurulum](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/blob/main/KURULUM_TR.md)
-- [Türkçe kullanım](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/blob/main/KULLANIM_TR.md)
-- [Türkçe seri konsol komutları](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/blob/main/SERI_KONSOL_KOMUT_REHBERI_TR.md)
-- [English installation](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/blob/main/INSTALL_EN.md)
-- [English user guide](https://github.com/TA1FM/TA1FM-nrf52-Aprs-Tracker/blob/main/USER_GUIDE_EN.md)
+- [Türkçe kurulum](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/KURULUM_TR.md)
+- [Türkçe kullanım](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/KULLANIM_TR.md)
+- [Türkçe seri konsol komutları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/SERI_KONSOL_KOMUT_REHBERI_TR.md)
+- [English installation](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/INSTALL_EN.md)
+- [English user guide](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/USER_GUIDE_EN.md)
 
-## Eski paneller / Archive
-
-- [Eski v1.2.0 STABLE paneli](./TA1FM_Tracker_Control_Panel_v1.2.0_STABLE.html)
-- [v1.0.0 ana panel dosyası](./TA1FM_Tracker_Control_Panel.html)
-- [BETA-7 sekmeli panel](./BETA/TA1FM_Tracker_Panel_BETA7_Sekmeli_USB_BLE.html)
-- [v0.9.23 paneli](./beta_v0_9_23.html)
-
-Eski dosyalar geri dönüş ve referans amacıyla korunmuştur. Güncel kullanımda **ana panel bağlantısını** tercih edin.
-
-**73 de TA1FM 📡**
