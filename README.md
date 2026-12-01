@@ -1,4 +1,4 @@
-# TA1FM nrf52 Tracker — USB + BLE Kontrol Paneli
+# TA1FM nrf52 Tracker — USB + BLUETOOTH Kontrol Paneli
 
 ## ✅ Güncel firmware: v1.3.0 STABLE (24 Kasım 2026)
 
