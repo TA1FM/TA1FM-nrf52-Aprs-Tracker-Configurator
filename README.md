@@ -6,7 +6,7 @@
 
 Ana sayfadaki `index.html`, v1.3.0 STABLE firmware ile uyumlu **[birleşik v1.3.0 BETA2 paneline](./BETA/TA1FM_Tracker_Control_Panel_v1.3.0_BETA2.html)** yönlendirir. **BETA2**, panel dosyasının geliştirme sürümüdür; firmware'in **STABLE** durumunu değiştirmez. Panelin kendisine veya çalışan firmware mantığına müdahale edilmemiştir.
 
-**[📦 v1.3.0 STABLE Release ve firmware indirmeleri](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/releases/tag/v1.3.0)** · [Firmware deposu](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi) · [v1.3.0 sürüm notları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/RELEASE_NOTES_V1_3_0_STABLE.md)
+**[📦 v1.3.1 STABLE Release ve Firmware indirmeleri](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/releases/)** · [Firmware Deposu](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi) · [v1.3.0 sürüm notları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/blob/main/RELEASE_NOTES_V1_3_0_STABLE.md)
 
 ## Panel Özellikleri
 
