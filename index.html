@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>TA1FM nrf52 Tracker | Birleşik Kontrol Paneli v1.3.0 BETA2</title>
+<!doctype html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>TA1FM nrf52 Tracker | Birleşik Kontrol Paneli v1.3.2 BETA4</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1422;--panel:#122236;--border:#2c425b;--text:#e8f2fc;--muted:#92a9c2;--accent:#48d6c1;--accent2:#5a92e2;--good:#85e7b5}
 *{box-sizing:border-box}body{background:radial-gradient(circle at 10% -10%,#183956,#0b1422 52%);margin:0;color:var(--text);font:13px/1.42 system-ui,Segoe UI,Arial,sans-serif}
@@ -10,11 +10,11 @@ button,.filebtn{font:inherit;font-weight:620;color:var(--text);background:#20436
 input:not([type=file]):not([type=checkbox]),textarea,select{width:100%;min-height:31px;padding:5px 8px;border:1px solid #3d5672;border-radius:7px;background:#0e1c30;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:52px;resize:vertical}input[type=checkbox]{accent-color:var(--accent)}.tiny-toggles{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}.tiny-toggles label{display:flex;align-items:center;gap:6px;color:var(--text);margin:0}.ble-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:7px 0}.ble-metric{background:#0f1d2d;border:1px solid #283f55;border-radius:8px;padding:8px;min-width:0;min-height:54px}.ble-metric span{display:block;color:var(--muted);font-size:10px}.ble-metric strong{font-size:14px;display:block;overflow-wrap:anywhere;margin-top:3px}.ble-state,.read-state{font-size:11px;color:var(--muted)}.read-state.ok{color:var(--good)}pre{background:#0a1829;border:1px solid #263f58;border-radius:8px;padding:10px;min-height:100px;max-height:250px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.4 Consolas,monospace}#bleLog{max-height:140px}.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)}.meta strong{color:var(--text)}.chatbox{border:1px solid #2d4358;border-radius:8px;background:#0c1a2a;min-height:70px;max-height:210px;overflow:auto;padding:9px;display:flex;flex-direction:column;gap:8px}.chat-entry{background:#173e4c;border-radius:9px;align-self:flex-start;padding:7px 10px;max-width:92%}.chat-entry small{font-size:10px;color:#9ac7d6}.empty{color:var(--muted);font-size:11.5px}.old-status,.legacy-connects,.legacy-usb-actions{display:none!important}#bleHelp{font-size:11px}.ble-title h2{margin-bottom:7px}.ble-lockbox{border:1px solid #2d4358;border-radius:8px;padding:9px;margin-top:10px}.ble-lockhead{display:flex;gap:12px;justify-content:space-between;align-items:center}.ble-top{display:flex}.ble-panel{margin:0}.foot{font-size:11px;color:var(--muted);margin-top:14px}
 @media(max-width:740px){main{width:95%}.pane>.layout{grid-template-columns:1fr}.pane>.layout>section.wide{grid-column:auto}.compact-fields,.frow,.msg-grid{grid-template-columns:1fr}.ble-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.connection-note{display:none}nav.tabs{position:static}nav.tabs button{flex:1 1 auto}.card{padding:12px}header .brand small{display:block;margin-left:0}}
 </style></head><body><main>
-<header><div><div class="eyebrow">TA1FM • LORA APRS</div><div class="brand">nrf52 Tracker <small>Birleşik Kontrol Paneli · v1.3.0 BETA2</small></div></div><span id="topVersion" class="pill">Sürüm bekleniyor</span></header>
+<header><div><div class="eyebrow">TA1FM • LORA APRS</div><div class="brand">nrf52 Tracker <small>Birleşik Kontrol Paneli · v1.3.2 BETA4</small></div></div><span id="topVersion" class="pill">Sürüm bekleniyor</span></header>
 <div class="connection-top"><button id="topBle" class="primary">BLE bağlan</button><button id="topUsb" class="secondary">USB bağlan</button><button id="topDisconnect" class="secondary" disabled>Bağlantıyı kes</button><button id="topRead" class="secondary" disabled title="Bağlı olan BLE veya USB üzerinden ayarları oku">Ayarları oku</button><button id="topSave" class="primary" disabled title="Bağlı olan BLE veya USB üzerinden ayarları kaydet">Ayarları kaydet</button><button id="topPing" class="secondary" disabled>Ping</button><span id="topConn" class="pill">Bağlı değil</span><span class="connection-note" id="topTabSummary"></span></div>
 <nav class="tabs" role="tablist" aria-label="Ayar sekmeleri"><button class="tab" data-pane="0" aria-selected="true" role="tab">Durum</button><button class="tab" data-pane="1" aria-selected="false" role="tab">Genel</button><button class="tab" data-pane="2" aria-selected="false" role="tab">APRS</button><button class="tab" data-pane="3" aria-selected="false" role="tab">Radyo</button><button class="tab" data-pane="4" aria-selected="false" role="tab">Mesajlar</button><button class="tab" data-pane="5" aria-selected="false" role="tab">OLED</button><button class="tab" data-pane="6" aria-selected="false" role="tab">Telemetri</button><button class="tab" data-pane="7" aria-selected="false" role="tab">Sistem</button></nav><div class="pane" data-pane="0"><div class="layout"><section aria-label="Bluetooth BLE canlı takip" class="card wide ble-panel">
 <div class="ble-title"><h2>📶 Bluetooth BLE — Canlı Tracker Durumu</h2><span class="pill old-status" id="bleState">● BLE bağlı değil</span></div>
-<p class="hint"><strong>BLE yazma izni</strong> ile ayarları Bluetooth üzerinden okuyup değiştirebilirsiniz. Kaydetmek için aşağıdan <strong>Kaydetme açık</strong> anahtarını kullanın. Bağlantı kopunca veya kayıt başarılı olunca kapanır. <strong>OLED sürücüsü BLE üzerinden doğrudan kaydedilir.</strong> Yanlış sürücü seçilirse açılışta fiziksel tuşu 3 saniye basılı tutarak ekranı kurtarabilirsiniz. LoRa çipi BLE üzerinden seçilebilir; değişiklikten sonra cihazı yeniden başlatın. <strong>Not:</strong> Eşleştirmesiz BLE UART üzerindeki anahtar bir erişim koruması değildir, şifrelenmiş bağlantı yerine geçmez.</p>
+<p class="hint">Kalıcı değişiklikler onayınızdan sonra yazılır. BLE bağlantısı eşleştirmesizdir. Yanlış ekran seçiminde açılışta butonu 3 saniye basılı tutun.</p>
 <div class="actions legacy-connects">
 <button class="primary" id="bleConnectBtn" type="button">📶 Bluetooth ile bağlan</button>
 <button class="secondary" disabled="" id="bleDisconnectBtn" type="button">Bağlantıyı kes</button>
@@ -34,14 +34,14 @@ input:not([type=file]):not([type=checkbox]),textarea,select{width:100%;min-heigh
 <div class="ble-metric"><span>Son veri</span><strong id="bleLast">—</strong></div>
 <div class="ble-metric"><span>Komut testi</span><strong id="bleTest">—</strong></div>
 </div>
-<p class="ble-state" id="bleCfgState" role="status">Önce BLE ile bağlanıp üstteki “Ayarları oku” düğmesine basın. Formdaki mevcut değerler dolacak. Kaydetmek için Kaydetme açık anahtarını açın.</p>
+<p class="ble-state" id="bleCfgState" role="status">Önce BLE ile bağlanıp üstteki “Ayarları oku” düğmesine basın. Formdaki mevcut değerler dolacak. Kaydetmeden önce değişiklikleri onaylayın.</p>
 <p class="ble-state" id="bleHelp" role="status">Android telefonda Chrome ile açın. Önce nRF Connect'ten bağlantıyı kesin, ardından “Bluetooth ile bağlan” düğmesine dokunun.</p>
 <details><summary>Bluetooth haberleşme günlüğü</summary><pre id="bleLog">BLE paneli hazır.</pre></details>
-</section><section class="card"><h2>Canlı cihaz bilgileri</h2><div class="meta"><div>Firmware / Hafıza: <strong id="firmwareMode">Henüz tanınmadı</strong></div><div>GPS: <strong id="liveGps">—</strong></div><div>LoRa: <strong id="liveLora">—</strong></div><div>TX: <strong id="liveTx">—</strong></div><div>WX TX: <strong id="liveWxTx">—</strong></div><div>Son RX: <strong id="liveRx">—</strong></div></div><p class="hint">Seri Monitör ile bu panel aynı COM portunu aynı anda kullanamaz. Bağlanmadan önce Arduino Seri Monitör'ü kapatın.</p><div class="actions"><button class="secondary" disabled="" id="posBtn">📍 Manuel konum TX (t)</button><button class="secondary" disabled="" id="wxBtn">🌦 Manuel WX TX (w)</button><button class="secondary" disabled="" id="statusBtn">📡 Manuel Status TX (v)</button></div><p class="hint">Manuel TX düğmeleri gerçekten RF yayını tetikler; yalnızca test amacıyla kullanın.</p></section></div></div><div class="pane" data-pane="1" hidden><div class="layout"><section class="card"><h2>İstasyon ve çalışma</h2><div class="field"><label for="callsign">Çağrı işareti</label><input id="callsign" maxlength="12" placeholder="NOCALL" spellcheck="false"/><div class="hint">Geçerli çağrı işareti gerekli. Çağrı işaretini değiştirmek cihazın AUTO ayarını da etkileyebilir.</div></div><div class="frow"><div class="field"><label for="auto">Otomatik yayın</label><select id="auto"><option value="off">Kapalı</option><option value="on">Açık</option></select></div><div class="field"><label for="positionMode">Konum gönderimi</label><select id="positionMode"><option value="smart">Smart Beaconing</option><option value="fixed">Sabit aralık</option></select></div></div><div class="frow"><div class="field"><label for="fixedMin">Sabit konum aralığı</label><select id="fixedMin"><option>1</option><option>3</option><option selected="">5</option><option>10</option><option>15</option></select></div><div class="field"><label for="symbol">Hareket sembolü (2 karakter)</label><input id="symbol" maxlength="2" placeholder="/&gt;" spellcheck="false" value="/&gt;"/><div class="hint">Örnek: /&gt; araba, /&lt; motosiklet, /[ yürüyen.</div></div><div class="field"><label for="parkSymbol">Park sembolü (2 karakter)</label><input id="parkSymbol" maxlength="2" placeholder="\P" spellcheck="false" value="\P"/><div class="hint">Hareketten bağımsız APRS sembolü. Varsayılan: \P</div></div></div></section><section class="card" id="digiCard"><h2>Sabit DIGI ve Bluetooth</h2>
+</section><section class="card"><h2>Canlı cihaz bilgileri</h2><div class="meta"><div>Firmware / Hafıza: <strong id="firmwareMode">Henüz tanınmadı</strong></div><div>GPS: <strong id="liveGps">—</strong></div><div>LoRa: <strong id="liveLora">—</strong></div><div>TX: <strong id="liveTx">—</strong></div><div>WX TX: <strong id="liveWxTx">—</strong></div><div>Son RX: <strong id="liveRx">—</strong></div></div><p id="comHint" class="hint" hidden>Seri Monitör ile bu panel aynı COM portunu aynı anda kullanamaz. Bağlanmadan önce Arduino Seri Monitör'ü kapatın.</p><div class="actions"><button class="secondary" disabled="" id="posBtn">📍 Manuel konum TX (t)</button><button class="secondary" disabled="" id="wxBtn">🌦 Manuel WX TX (w)</button><button class="secondary" disabled="" id="statusBtn">📡 Manuel Status TX (v)</button></div><p class="hint">Manuel TX düğmeleri gerçekten RF yayını tetikler; yalnızca test amacıyla kullanın.</p></section></div></div><div class="pane" data-pane="1" hidden><div class="layout"><section class="card"><h2>İstasyon ve çalışma</h2><div class="field"><label for="callsign">Çağrı işareti</label><input id="callsign" maxlength="12" placeholder="NOCALL" spellcheck="false"/><div class="hint">Geçerli çağrı işareti gerekli. Çağrı işaretini değiştirmek cihazın AUTO ayarını da etkileyebilir.</div></div><div class="frow"><div class="field"><label for="auto">Otomatik yayın</label><select id="auto"><option value="off">Kapalı</option><option value="on">Açık</option></select></div><div class="field"><label for="positionMode">Konum gönderimi</label><select id="positionMode"><option value="smart">Smart Beaconing</option><option value="fixed">Sabit aralık</option></select></div></div><div class="frow"><div class="field"><label for="fixedMin">Sabit konum aralığı</label><select id="fixedMin"><option>1</option><option>3</option><option selected="">5</option><option>10</option><option>15</option></select></div><div class="field"><label for="symbol">Hareket sembolü (2 karakter)</label><input id="symbol" maxlength="2" placeholder="/&gt;" spellcheck="false" value="/&gt;"/><div class="hint">Örnek: /&gt; araba, /&lt; motosiklet, /[ yürüyen.</div></div><div class="field"><label for="parkSymbol">Park sembolü (2 karakter)</label><input id="parkSymbol" maxlength="2" placeholder="\P" spellcheck="false" value="\P"/><div class="hint">Hareketten bağımsız APRS sembolü. Varsayılan: \P</div></div></div></section><section class="card" id="digiCard"><h2>Sabit DIGI ve Bluetooth</h2>
 <div class="compact-fields"><div class="field"><label for="bleEnabled">Bluetooth</label><select id="bleEnabled"><option value="on">Açık</option><option value="off">Kapalı</option></select></div><div class="field"><label for="stationMode">Çalışma modu</label><select id="stationMode"><option value="tracker">Tracker</option><option value="digi">Sabit DIGI</option></select></div>
 <div class="field"><label for="digiLat">DIGI enlem</label><input id="digiLat" type="number" min="-90" max="90" step="0.00001" value="0"></div><div class="field"><label for="digiLon">DIGI boylam</label><input id="digiLon" type="number" min="-180" max="180" step="0.00001" value="0"></div>
 <div class="field"><label for="digiBeaconMin">DIGI beacon süresi</label><select id="digiBeaconMin"><option>10</option><option selected>15</option><option>30</option><option>60</option></select></div><div class="field"><label for="digiPath">DIGI WIDE yolu</label><select id="digiPath"><option value="1">WIDE1-1</option><option value="2">WIDE1 + WIDE2</option></select></div></div>
-<p class="hint">DIGI için geçerli sabit koordinat gerekir. Bluetooth'u kapatırsan bağlantın kesilir. Ayarları okumadan kayıt yapma.</p></section></div></div><div class="pane" data-pane="2" hidden><div class="layout"><section class="card"><h2>Beacon zamanlayıcıları</h2><div class="frow"><div class="field"><label for="wx">WX gönderim aralığı</label><select id="wx"><option value="off">Kapalı</option><option value="15">15 dakika</option><option value="30">30 dakika</option><option selected="" value="60">60 dakika</option></select></div><div class="field"><label for="statusMin">Status gönderim aralığı</label><select id="statusMin"><option value="off">Kapalı</option><option value="15">15 dakika</option><option selected="" value="30">30 dakika</option><option value="60">60 dakika</option></select></div></div><div class="frow"><div class="field"><label for="commentMin">Comment aralığı</label><select id="commentMin"><option value="off">Kapalı</option><option value="15">15 dakika</option><option selected="" value="30">30 dakika</option><option value="60">60 dakika</option></select></div><div class="field"><label for="parkMin">Park algılama süresi</label><select id="parkMin"><option>1</option><option selected="">3</option><option>5</option></select></div></div><div class="hint">WX için BME280 sensör gerekir. Comment ayrı RF yayını değil, konum paketine eklenen metindir.</div></section><section class="card"><h2>APRS yorum ve durum</h2><div class="field"><label for="comment">Comment</label><textarea id="comment" maxlength="80" spellcheck="false">TA1FM nrf52 Tracker</textarea><div class="hint">Konum paketine eklenir. Türkçe özel karakter kullanmamayı öneririz.</div></div><div class="field"><label for="status">Status</label><textarea id="status" maxlength="80" spellcheck="false">TA1FM LoRa APRS Tracker</textarea><div class="hint">Bağımsız APRS Status paketinde gönderilir.</div></div></section><section class="card wide"><h2>Smart Beacon</h2>
+<p class="hint">DIGI için geçerli sabit koordinat gerekir. Bluetooth'u kapatırsan bağlantın kesilir. Ayarları okumadan kayıt yapma.</p></section></div></div><div class="pane" data-pane="2" hidden><div class="layout"><section class="card"><h2>Beacon zamanlayıcıları</h2><div class="frow"><div class="field"><label for="wx">WX gönderim aralığı</label><select id="wx"><option value="off">Kapalı</option><option value="15">15 dakika</option><option value="30">30 dakika</option><option selected="" value="60">60 dakika</option></select></div><div class="field"><label for="statusMin">Status gönderim aralığı</label><select id="statusMin"><option value="off">Kapalı</option><option value="15">15 dakika</option><option selected="" value="30">30 dakika</option><option value="60">60 dakika</option></select></div></div><div class="frow"><div class="field"><label for="commentMin">Comment aralığı</label><select id="commentMin"><option value="each">Her konumda</option><option value="off">Kapalı</option><option value="15">15 dakika</option><option selected="" value="30">30 dakika</option><option value="60">60 dakika</option></select></div><div class="field"><label for="parkMin">Park algılama süresi</label><select id="parkMin"><option>1</option><option selected="">3</option><option>5</option></select></div></div><div class="hint">WX için BME280 sensör gerekir. Comment ayrı RF yayını değil, konum paketine eklenen metindir.</div></section><section class="card"><h2>APRS yorum ve durum</h2><div class="field"><label for="comment">Comment</label><textarea id="comment" maxlength="80" spellcheck="false">TA1FM nrf52 Tracker</textarea><div class="hint">Konum paketine eklenir. Türkçe özel karakter kullanmamayı öneririz.</div></div><div class="field"><label for="status">Status</label><textarea id="status" maxlength="80" spellcheck="false">TA1FM LoRa APRS Tracker</textarea><div class="hint">Bağımsız APRS Status paketinde gönderilir.</div></div></section><section class="card wide"><h2>Smart Beacon</h2>
 <div class="notice">Smart Beacon hız ve süre ayarları. Hız ara değerlerinde süre kademeli hesaplanır. İlk hareket TX işlemi GPS FIX ve RF güvenlik süresine tabidir.</div>
 <div class="frow"><div class="field"><label for="smart7">0–7 km/sa (saniye)</label><input id="smart7" max="3600" min="15" step="1" type="number" value="600"/></div>
 <div class="field"><label for="smart10">10 km/sa (saniye)</label><input id="smart10" max="3600" min="10" step="1" type="number" value="90"/></div>
@@ -51,7 +51,8 @@ input:not([type=file]):not([type=checkbox]),textarea,select{width:100%;min-heigh
 <div class="field"><label for="smart90">90+ km/sa (saniye)</label><input id="smart90" max="3600" min="10" step="1" type="number" value="15"/></div></div>
 <div class="frow"><div class="field"><label for="smartMotion">İlk hareketi algılayınca konum gönder</label><select id="smartMotion"><option selected="" value="on">Açık</option><option value="off">Kapalı</option></select></div>
 <div class="field"><label for="beaconBattery">Konum beacon'ında pil voltajı</label><select id="beaconBattery"><option selected="" value="on">Açık</option><option value="off">Kapalı</option></select></div></div>
-<p class="hint">Bu seçenekler SMART modunda ve AUTO açıkken etkilidir. Pil voltajı konum yorumuna eklenir; bağımsız RF paketi gönderilmez. Süreler hız arttıkça büyümemelidir.</p></section></div></div><div class="pane" data-pane="3" hidden><div class="layout"><section class="card"><h2>LoRa radyo ve çıkış gücü</h2><div class="field"><label for="chip">LoRa çipi (BLE)</label><select id="chip"><option value="SX1262">SX1262</option><option value="SX1268">SX1268</option></select><div class="hint">Değişiklik kaydedildikten sonra cihaz yeniden başlatılmalı. Yanlış çip seçimi RF çalışmasını engeller.</div></div><div class="field"><label for="txPower">TX Power (dBm)</label><input id="txPower" inputmode="numeric" max="22" min="1" required="" step="1" type="number" value="10"/><div class="hint">1–22 arası tam sayı girin (dBm). Varsayılan 10 dBm. Kartın RF donanım sınırlarını doğrulamadan 22 dBm kullanmayın. Bunlar çip hedef gücüdür; anten çıkışı ölçülmelidir.</div></div></section></div></div><div class="pane" data-pane="4" hidden><div class="layout"><section class="card"><div class="section-head"><h2>APRS mesajlaşma</h2><span class="micro" id="msgConnection">Bağlı değil</span></div>
+<p class="hint">Bu seçenekler SMART modunda ve AUTO açıkken etkilidir. Pil voltajı konum yorumuna eklenir; bağımsız RF paketi gönderilmez. Süreler hız arttıkça büyümemelidir.</p>
+</section></div></div><div class="pane" data-pane="3" hidden><div class="layout"><section class="card"><h2>LoRa radyo ve çıkış gücü</h2><div class="field"><label for="chip">LoRa çipi</label><select id="chip"><option value="SX1262">SX1262</option><option value="SX1268">SX1268</option></select><div class="hint">Değişiklik kaydedildikten sonra cihaz yeniden başlatılmalı. Yanlış çip seçimi RF çalışmasını engeller.</div></div><div class="field"><label for="txPower">TX Power (dBm)</label><input id="txPower" inputmode="numeric" max="22" min="1" required="" step="1" type="number" value="10"/><div class="hint">1–22 arası tam sayı girin (dBm). Varsayılan 10 dBm. Kartın RF donanım sınırlarını doğrulamadan 22 dBm kullanmayın. Bunlar çip hedef gücüdür; anten çıkışı ölçülmelidir.</div></div></section></div></div><div class="pane" data-pane="4" hidden><div class="layout"><section class="card"><div class="section-head"><h2>APRS mesajlaşma</h2><span class="micro" id="msgConnection">Bağlı değil</span></div>
 <div class="chatbox" id="chatBox"><div class="empty">Gelen ve bu panelden gönderilen APRS mesajları burada görüntülenir.</div></div><p class="hint">Gönderilen mesajlar bu panel oturumu boyunca listelenir. Kuyruğa alınan mesaj teslim edilmiş sayılmaz; RF ACK ayrıca gösterilir.</p>
 <div class="actions"><button id="uMsgInbox" class="secondary">Gelenleri oku</button><button id="uMsgStatus" class="secondary">Gönderim durumu</button><button id="uMsgCancel" class="secondary">Tekrarları iptal et</button><span class="micro" id="uMsgState">—</span></div>
 <div class="compact-fields msg-grid"><div class="field"><label for="uMsgTo">Alıcı CALL-SSID</label><input id="uMsgTo" value="" placeholder="CALL-SSID" maxlength="11"></div><div class="field"><label for="uMsgText">Mesaj (62 ASCII)</label><input id="uMsgText" placeholder="Mesajını yaz" maxlength="62"></div><div class="field"><label for="uMsgTries">RF denemesi</label><select id="uMsgTries"><option value="1">1</option><option value="2">En fazla 2</option><option value="3">En fazla 3</option></select></div></div>
@@ -80,11 +81,15 @@ input:not([type=file]):not([type=checkbox]),textarea,select{width:100%;min-heigh
 <div class="tiny-toggles"><label><input type="checkbox" id="notiBuzzer"> Buzzer aktif</label><label><input type="checkbox" id="notiWake" checked> Mesajda OLED uyansın</label></div>
 <div class="actions"><button class="secondary" id="notiRead">Oku</button><button class="primary" id="notiSave">Kaydet</button><span class="micro" id="notiResult">—</span></div><p class="hint">GPIO 6 (P0.06), 8 (P0.08), 33, 34, 39 veya boş olabilir. Yalnızca kartında boş olduğunu doğruladığın pini kullan.</p></section></div></div><div class="pane" data-pane="6" hidden><div class="layout"><section class="card"><div class="section-head"><h2>APRS Base91 telemetri</h2><span class="micro" id="tlState">—</span></div>
 <p class="hint">Konum paketine pil, BME280 sıcaklık, nem ve basınç verisi eklenir.</p>
-<div class="actions"><button id="tlOn" class="primary">Aç</button><button id="tlOff" class="secondary">Kapat</button><button id="tlStateBtn" class="secondary">Oku</button><button id="tlDefs" class="secondary">Tanımları RF gönder</button><button id="tlCancel" class="secondary">İptal</button></div></section></div></div><div class="pane" data-pane="7" hidden><div class="layout"><section class="card"><h2>Ayar işlemleri</h2><div class="actions"><label class="check"><input type="checkbox" id="bleSaveProxy"> BLE yazma izni</label></div><div class="hint" id="readStateProxy">Henüz ayar okunmadı.</div><div class="micro" id="settingsStatus">—</div></section><section class="card"><h2>USB / BLE ayarları</h2><div class="actions"><button class="secondary" disabled="" id="bleCfgReadBtn" type="button" style="display:none!important" aria-hidden="true" tabindex="-1">↻ BLE Ayarları Oku</button><button disabled="" id="bleCfgSaveBtn" type="button" style="display:none!important" aria-hidden="true" tabindex="-1">⬆ BLE Ayarları Kaydet</button></div><div aria-label="Bluetooth kayıt izni" class="ble-lockbox">
-<div class="ble-lockhead"><strong>Bluetooth Kaydetme İzni</strong><span class="ble-lockstatus" id="bleLockStatus">Kapalı</span></div>
-<p class="hint">Şifre yok. Kaydetmek için anahtarı açın. Bağlantı kopunca veya kayıt tamamlanınca otomatik kapanır. BLE bağlantısı eşleştirmesizdir; açıkken yakındaki başka istemciler de yazabilir.</p>
-<label class="check"><input disabled="" id="bleSaveToggle" type="checkbox"/> Kaydetme açık</label>
-</div></section><section class="card"><h2>Firmware / DFU</h2><p class="hint">BLE DFU cihazı AdaDFU moduna geçirir; ZIP aktarımı bu panelden yapılmaz. Önce Kaydetme açık olmalı. Tek onaydan sonra ARM yanıtı beklenir ve GO otomatik gönderilir. USB DFU sırasında bağlantı kapanır.</p><div class="actions"><button id="uDfuBle" class="secondary">BLE DFU moduna geç (tek onay)</button><button id="uDfuUsb" class="secondary">USB DFU</button></div><p class="micro" id="dfuState">Yalnızca bilinçli güncelleme için.</p></section><section class="card"><h2>JSON yedek</h2><div class="actions"><button class="secondary" id="exportBtn">⬇ Ayarları indir (JSON)</button><label class="filebtn">⬆ Yedek dosyası aç<input accept=".json,application/json" id="importFile" type="file"/></label></div></section><section class="card wide"><h2>Seri Monitör / Komutlar</h2><pre aria-live="polite" id="log">TA1FM ayar paneli hazır. Cihaza bağlanmak için üstteki düğmeye basın.</pre><div class="frow" style="align-items:end"><div class="field" style="flex:1"><label for="manualCmd">Elle komut gönder</label><input id="manualCmd" placeholder="p, comment?, status? ..." spellcheck="false"/></div><button class="secondary" disabled="" id="sendBtn">Gönder</button><button class="secondary" id="clearBtn">Log temizle</button></div></section></div></div><div class="legacy-usb-actions"><div class="actions"><button class="primary" id="connectBtn">🔌 Cihaza bağlan</button><button class="secondary" disabled="" id="disconnectBtn">Bağlantıyı kes</button><button class="secondary" disabled="" id="readBtn">↻ Cihazdan oku (p)</button><span aria-live="polite" class="read-state" id="readState" role="status">Cihaz bağlanmadı</span><button disabled="" id="saveBtn">⬆ Ayarları cihaza yaz</button></div><span id="connectionState"></span></div><div id="browserNotice" class="legacy-usb-actions"></div><p class="foot">TA1FM nrf52 Tracker - USB ve BLUETOOTH Arayüzü - AYARLARI DEĞİŞTİRMEDEN ÖNCE CİHAZDAN OKUYUN.</p>
+<div class="actions"><button id="tlOn" class="primary">Aç</button><button id="tlOff" class="secondary">Kapat</button><button id="tlStateBtn" class="secondary">Oku</button><button id="tlDefs" class="secondary">Tanımları RF gönder</button><button id="tlCancel" class="secondary">İptal</button></div></section></div></div><div class="pane" data-pane="7" hidden><div class="layout"><section class="card"><h2>Pil kalibrasyonu</h2><div class="field"><label for="batteryFactor">Pil Ölçüm Katsayısı</label>
+<input id="batteryFactor" type="text" inputmode="decimal" autocomplete="off" placeholder="—" disabled aria-describedby="factorHelp factorState">
+<div class="hint" id="factorHelp">1,00–5,00 · En fazla dört ondalık basamak. Bu değer ayrı kaydedilir.</div></div>
+<div class="actions"><button type="button" id="factorRead" class="secondary" disabled>Katsayıyı oku</button><button type="button" id="factorDefault" class="secondary" disabled>Varsayılan (1,73)</button><button type="button" id="factorSave" class="primary" disabled>Katsayıyı kaydet</button></div>
+<p class="hint" id="factorState" role="status" aria-live="polite">Cihaz bağlı değil.</p><div class="hint" id="readStateProxy">Henüz ayar okunmadı.</div><div class="micro" id="settingsStatus">—</div></section><section class="card"><h2>Cihaz yönetimi</h2><div class="actions"><button class="secondary" disabled="" id="bleCfgReadBtn" type="button" style="display:none!important" aria-hidden="true" tabindex="-1">↻ BLE Ayarları Oku</button><button disabled="" id="bleCfgSaveBtn" type="button" style="display:none!important" aria-hidden="true" tabindex="-1">⬆ BLE Ayarları Kaydet</button></div><div class="actions"><button id="restart3" class="secondary">Yeniden başlat</button><button id="factory3" class="secondary">Fabrika ayarlarına dön</button></div><p class="hint" id="sys3" role="status">Yeniden başlatma bağlantıyı keser. Fabrika ayarları kayıtlı tercihleri sıfırlar.</p>
+
+
+
+</section><section class="card"><h2>Firmware / DFU</h2><p class="hint">BLE DFU cihazı AdaDFU moduna geçirir; ZIP aktarımı bu panelden yapılmaz. Tek onaydan sonra ARM yanıtı beklenir ve GO otomatik gönderilir. USB DFU sırasında bağlantı kapanır.</p><div class="actions"><button id="uDfuBle" class="secondary">BLE DFU moduna geç (tek onay)</button><button id="uDfuUsb" class="secondary">USB DFU</button></div><p class="micro" id="dfuState">Yalnızca bilinçli güncelleme için.</p></section><section class="card"><h2>JSON yedek</h2><p class="hint">Yedek cihazın kalıcı kaydından alınır. Formdaki kaydedilmemiş değişiklikler dahil edilmez.</p><div class="actions"><button class="secondary" id="exportBtn">⬇ Ayarları indir (JSON)</button><label class="filebtn">⬆ Yedek dosyası aç<input accept=".json,application/json" id="importFile" type="file"/></label></div><p id="backupStatus" class="hint" role="status" style="white-space:pre-line;overflow-wrap:anywhere">Eski JSON yedekleri desteklenir. Geri yüklemeden önce değişiklikleri onaylayın.</p></section><section class="card wide"><h2>Seri Monitör / Komutlar</h2><p class="hint">Başlat ve Durdur yalnızca canlı logları etkiler. Komut yanıtları her zaman görünür. APRS mesajları Mesajlar sekmesindedir.</p><div class="actions"><button class="secondary" id="start3">Başlat</button><button class="secondary" id="stop3">Durdur</button><button class="secondary" id="copy3">Kopyala</button><label class="check"><input type="checkbox" id="scroll3" checked> Otomatik kaydır</label></div><p class="hint" id="monitor3" role="status">BLE canlı logları varsayılan olarak kapalıdır.</p><pre aria-live="polite" id="log">TA1FM ayar paneli hazır. Cihaza bağlanmak için üstteki düğmeye basın.</pre><div class="frow" style="align-items:end"><div class="field" style="flex:1"><label for="manualCmd">Elle komut gönder</label><input id="manualCmd" maxlength="170" placeholder="p, comment?, status? ..." spellcheck="false"/></div><button class="secondary" disabled="" id="sendBtn">Gönder</button><button class="secondary" id="clearBtn">Temizle</button></div></section></div></div><div class="legacy-usb-actions"><div class="actions"><button class="primary" id="connectBtn">🔌 Cihaza bağlan</button><button class="secondary" disabled="" id="disconnectBtn">Bağlantıyı kes</button><button class="secondary" disabled="" id="readBtn">↻ Cihazdan oku (p)</button><span aria-live="polite" class="read-state" id="readState" role="status">Cihaz bağlanmadı</span><button disabled="" id="saveBtn">⬆ Ayarları cihaza yaz</button></div><span id="connectionState"></span></div><div id="browserNotice" class="legacy-usb-actions"></div><p class="foot">TA1FM nrf52 Tracker - USB ve BLUETOOTH Arayüzü - AYARLARI DEĞİŞTİRMEDEN ÖNCE CİHAZDAN OKUYUN.</p>
 <script>
 
 'use strict';
@@ -94,7 +99,132 @@ let firmwareMode='unknown', directStatus='unknown', directSequence=null, waiting
 let readRequestActive=false, oledSaveResult='',usbDetectedChip='UNIVERSAL';
 function readFeedback(message,kind=''){const el=$('readState');el.textContent=message;el.className='read-state'+(kind?' '+kind:'');}
 function startReadFeedback(){readRequestActive=true;readFeedback('⏳ Cihaz okunuyor…','busy');note('[OKUMA] Cihazdan ayar istemi gönderiliyor.');}
-function note(s){const pre=$('log');pre.textContent+=(pre.textContent?'\n':'')+s; if(pre.textContent.length>55000)pre.textContent=pre.textContent.slice(-45000);pre.scrollTop=pre.scrollHeight;}
+function note(s){const pre=$('log');pre.textContent+=(pre.textContent?'\n':'')+s; if(pre.textContent.length>55000)pre.textContent=pre.textContent.slice(-45000);if($("scroll3").checked)pre.scrollTop=pre.scrollHeight;}
+let stage3=false;
+let link3='',busy3=false,request3=null,log3=false,epoch3=0,liveBusy3=false;
+const kind3=()=>bleServer?.connected?'ble':port?.readable?'usb':'';
+function report3(e){$('settingsStatus').textContent='⚠ '+e.message;note('⚠ '+e.message)}
+function wire3(c){
+ if(backupRunning&&!/^(?:bk4 |confirm bk4 save$|cfg enable (?:on|off)$)/.test(c))return Promise.reject(Error('Yedek işlemi sürüyor.'));
+ if(!/^[\x20-\x7e]{1,191}$/.test(c))return Promise.reject(Error('Komut 1–191 ASCII karakter olmalı.'));
+ return kind3()==='ble'?bleSend(c):kind3()==='usb'?queue(c):Promise.reject(Error('Bağlantı yok.'));
+}
+function ask3(c,match,ms=15000){
+ if(request3)return Promise.reject(Error('Cihaz yanıtı bekleniyor.'));
+ return new Promise((resolve,reject)=>{
+   const q={source:kind3(),match,finish:(err,line)=>{
+     if(q!==request3)return;
+     clearTimeout(q.timer);request3=null;err?reject(Error(err)):resolve(line);
+   }};
+   request3=q;q.timer=setTimeout(()=>q.finish('Cihazdan doğrulama alınamadı.'),ms);
+   wire3(c).catch(e=>q.finish(e.message));
+ });
+}
+async function guard3(work){
+ if(busy3||request3)throw Error('Önceki işlemin bitmesini bekleyin.');
+ const src=kind3(),epoch=epoch3;
+ if(!src)throw Error('Bağlantı yok.');
+ busy3=true;
+ let unlocked=false;
+ try{
+   if(src==='ble'){await ask3('cfg enable on',/^LOCK\|OPEN/);unlocked=true;}
+   if(epoch!==epoch3||src!==kind3())throw Error('Bağlantı değişti.');
+   return await work();
+ }finally{
+   try{
+     if(src==='ble'&&epoch===epoch3&&kind3()==='ble'&&(!unlocked||bleLockOpen))
+       await ask3('cfg enable off',/^LOCK\|CLOSED/,4500);
+   }finally{busy3=false;}
+ }
+}
+function route3(t,source){
+ if(!t)return true;
+ if(t.startsWith('RSP|[OLED] driver='))$('oledLive').textContent=t.slice(4);
+ if(t.startsWith('ERR|'))$('settingsStatus').textContent=t;
+ if(t.startsWith('WRITE|NOT SAVED'))$('settingsStatus').textContent='Kayıt yapılmadı. Komut yanıtını kontrol edin.';
+ if(t.startsWith('LOG|')){if(log3)note('· '+t.slice(4));return true;}
+ if(t.startsWith('LIVE3|')){
+   const [,fw,mem,fix,sat,chip,rf,tx,wx,rx,bat,call]=t.split('|');
+   const values={topVersion:fw,firmwareMode:fw+' / Flash '+mem,liveGps:(fix==='1'?'Fix var':'Fix yok')+' · '+sat+' uydu',liveLora:chip+' · '+rf,liveTx:tx,liveWxTx:wx,liveRx:rx,bleCall:call,bleChip:chip,bleGps:fix==='1'?'Fix var':'Fix yok',bleSat:sat,bleRf:rf,bleBat:bat+' V',bleLast:new Date().toLocaleTimeString('tr-TR')};
+   for(const [id,value] of Object.entries(values))$(id).textContent=value;
+   return true;
+ }
+ if(t.startsWith('LOGSTATE|')){
+   if(source==='ble')log3=t.startsWith('LOGSTATE|ON');
+   $('monitor3').textContent=(log3?'Canlı log açık':'Canlı log kapalı')+' · '+t.split('|')[2];return true;
+ }
+ if(source==='ble'&&t.startsWith('LOCK|'))bleLockOpen=t.startsWith('LOCK|OPEN');
+ const q=request3;
+ if(q&&source===q.source){
+   if(/^(ERR\||CONFIRM\||WRITE\|NOT SAVED|(?:NOTIFY|PRESET|DFU)\|ERR\||\[BATTERY\] (ERR|SAVE FAILED))/.test(t))q.finish(t);
+   else if(typeof q.match==='function'?q.match(t):q.match.test(t))q.finish(null,t);
+ }
+ if(t.startsWith('BK4|'))return true;
+ if(!/^(?:MSG|CFG|LIVE|INFO)\|/.test(t))note('← '+t.replace(/^RSP\|/,''));
+ return t.startsWith('RSP|');
+}
+function connect3(w){
+ $('comHint').hidden=w!=='usb';
+ for(const id of ['sendBtn','posBtn','wxBtn','statusBtn','restart3','factory3','start3','stop3'])$(id).disabled=!w||busy3;
+ if(w===link3)return;
+ link3=w;epoch3++;stage3=false;log3=w==='usb';bleLockOpen=false;
+ if(request3)request3.finish('Bağlantı değişti.');
+ $('monitor3').textContent=w?(log3?'USB canlı log açık':'BLE canlı log kapalı'):'Bağlı değil';
+ for(const k of ['liveGps','liveLora','liveTx','liveWxTx','liveRx','firmwareMode','bleCall','bleChip','bleGps','bleSat','bleRf','bleBat','bleLast','topVersion'])$(k).textContent='—';
+ if(w)setTimeout(refresh3,2000);
+}
+async function refresh3(){
+ if(!kind3()||busy3||liveBusy3||request3||bleCfgCollect||bleSaveBusy)return;
+ liveBusy3=true;
+ try{await wire3('live?')}catch(e){note(e.message)}finally{liveBusy3=false}
+}
+setInterval(refresh3,6000);
+function monitor3(on){
+ if(kind3()==='ble')wire3(on?'logs on':'logs off').catch(report3);
+ else {log3=on;$('monitor3').textContent=on?'USB canlı log açık':'USB log gösterimi durdu. Komut yanıtları açık.'}
+}
+$('start3').onclick=()=>monitor3(true);
+$('stop3').onclick=()=>monitor3(false);
+$('copy3').onclick=async()=>{try{await navigator.clipboard.writeText($('log').textContent);$('monitor3').textContent='Monitör kopyalandı.'}catch(e){report3(e)}};
+async function system3(factory){
+ const msg=factory?'DİKKAT: KAYITLI AYARLAR SIFIRLANACAK.\nÇağrı işareti, DIGI, ekran, pil kalibrasyonu, bildirimler ve hazır mesajlar varsayılana dönecek. Cihaz yeniden başlayacak ve bağlantı kesilecek. Devam edilsin mi?':'Cihaz yeniden başlayacak ve bağlantı kesilecek. Devam edilsin mi?';
+ if(!confirm(msg))return;
+ try{
+  await guard3(async()=>{await ask3(factory?'confirm factory reset':'confirm reboot',factory?/^SYS\|FACTORY\|VERIFIED$/:/^SYS\|REBOOT\|READY$/);bleLockOpen=false;});
+  $('sys3').textContent=factory?'Varsayılan kayıt doğrulandı. Yeniden bağlanın.':'Cihaz yeniden başlatılıyor. Yeniden bağlanın.';
+ }catch(e){$('sys3').textContent='⚠ '+e.message;report3(e)}
+}
+$('restart3').onclick=()=>system3(false);
+$('factory3').onclick=()=>system3(true);
+window.manual3=async()=>{
+ const c=$('manualCmd').value.trim().replace(/^(confirm )+/,'');
+ if(!c||busy3)return;if(/^bk4(?: |$)/.test(c))return report3(Error('JSON yedek bölümünü kullanın.'));
+ if(c==='logs on'||c==='logs off')return monitor3(c==='logs on');
+ if(c==='factory reset'||c==='reboot')return system3(c==='factory reset');
+ if(c==='dfu'||c==='dfu go'||c==='dfu arm')return $(kind3()==='ble'?'uDfuBle':'uDfuUsb').click();
+ if(/^cfg enable on$/.test(c))return report3(Error('Yazma izni onaylanan işlem sırasında otomatik açılır.'));
+ const write=/^(?:u$|oled confirm$|flash init$|preset commit$|cfg save$|(?:battery factor|notify save|chip|ble|mode|digi|sleep|c|power|smart|motion|batt|a|x|k|parksymbol|symbol|s|comment|status|z|j|f|i) )/.test(c);
+ const guarded=write||/^(oled (ssd1306|sh1106)|gnss gsv on|testmsg |msg testack )/.test(c);
+ if((guarded||/^(t|w|v|gnss model atgm336h)$/.test(c))&&!confirm('Bu komut uygulansın mı?\n'+c))return;
+ try{
+   if(c==='cfg begin'||c.startsWith('preset begin ')){
+     if(!confirm('Geçici ayar taslağı açılsın mı? Kalıcı kayıt için ayrıca onay istenecek.'))return;
+     busy3=true;
+     try{
+       await ask3('cfg enable on',/^LOCK\|OPEN/);
+       await ask3(c,/^(?:ACK\|BEGIN|PRESET\|BEGIN)\|READY/);
+       stage3=true;
+     }catch(e){await wire3('cfg enable off').catch(()=>{});throw e}
+     finally{busy3=false}
+   }else if(c==='cfg cancel'||c==='preset cancel'){
+     await wire3(c);await wire3('cfg enable off');stage3=false;
+   }else if(guarded)await guard3(()=>ask3((write?'confirm ':'')+c,write?/^(?:WRITE\|VERIFIED|ACK\|SAVE\||PRESET\|SAVED|NOTIFY\|SAVED|\[BATTERY\] SAVED)/:/^(?:RSP\||\[)/));
+   else await wire3(c);
+   if(stage3&&write){stage3=false;if(kind3()==='usb')await wire3('cfg enable off');}
+   $('manualCmd').value='';
+ }catch(e){report3(e)}
+};
+
 function setOledButtons(){
   const connected=!!port;
   const direct=(firmwareMode==='direct');
@@ -105,13 +235,13 @@ function setOledButtons(){
   $('oledSleep').disabled=!oledDestekli;
   if(direct && !sawOledSettings)
     $('oledLive').textContent='SX1268 V0.9.13: OLED komutlari desteklenmiyor. V0.9.14 firmware gerekir.';
-  for(const id of ['oledWakeBtn','oledTestBtn']) $(id).disabled=!connected||!sawOledSettings;
-  $('oledConfirmBtn').disabled=!connected||!sawOledSettings;
-  $('oledCancelBtn').disabled=!connected||!sawOledSettings;
+  for(const id of ['oledWakeBtn','oledTestBtn','oledConfirmBtn','oledCancelBtn'])$(id).disabled=!oledDestekli;
+
+
 }
 function snapshot(){return Object.fromEntries(keys.map(k=>[k,$(k).value]));}
 function applySnapshot(v){for(const k of keys){if(typeof v[k]!=='string')continue; const el=$(k);if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===v[k]))el.value=v[k];}else el.value=v[k];}}
-function readLine(line){unifiedLine(line,'usb');note('← '+line);const txt=line.trim();let m;
+function readLine(line){if(route3(line.trim(),'usb'))return;unifiedLine(line,'usb');const txt=line.trim();let m;
   if((m=txt.match(/^\[DIRECT\] mode=(ACTIVE|LEGACY READ ONLY)/))){
     firmwareMode='direct'; directStatus=m[1];
     $('firmwareMode').textContent=usbDetectedChip+' / Direct Flash: '+m[1];
@@ -156,7 +286,7 @@ function readLine(line){unifiedLine(line,'usb');note('← '+line);const txt=line
  if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bFIXEDmin=(\d+)/)))$('fixedMin').value=m[1];
  if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bWXmin=(OFF|\d+)/i)))$('wx').value=m[1].toLowerCase();
  if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bSTATUSmin=(OFF|\d+)/i)))$('statusMin').value=m[1].toLowerCase();
- if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bCOMMENTmin=(OFF|\d+)/i)))$('commentMin').value=m[1].toLowerCase();
+ if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bCOMMENTmin=(OFF|\d+)/i)))$('commentMin').value=m[1]==='1'?'each':m[1].toLowerCase();
  if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bParkMin=(\d+)/)))$('parkMin').value=m[1];
   if((m=txt.match(/^\[AUTO\] mode=(?:ON|OFF).*?\bSymbol=(\d+)(.)/)))$('symbol').value=String.fromCharCode(Number(m[1]))+m[2];
   if((m=txt.match(/\bParkSymbol=(.)(.)$/)))$('parkSymbol').value=m[1]+m[2];
@@ -194,7 +324,7 @@ async function sendOledAndConfirm(driver){
  if(!port?.writable) throw Error('Seri port bagli degil.');
  const w=port.writable.getWriter();
  try{
-   const payload=new TextEncoder().encode('oled '+driver+'\noled confirm\n');
+   const payload=new TextEncoder().encode('oled '+driver+'\nconfirm oled confirm\n');
    await w.write(payload);
    note('→ oled '+driver+' + oled confirm (tek USB aktarimi)');
  } finally{w.releaseLock();}
@@ -210,32 +340,264 @@ $('readBtn').onclick=async()=>{
   try{if(firmwareMode==='unknown') { await queue('flash?'); await delay(260); } await queue('p');}
   catch(e){readRequestActive=false;readFeedback('⚠ Okuma komutu gönderilemedi','fail');note('[HATA] '+e.message);}
 };
-$('sendBtn').onclick=()=>{const c=$('manualCmd').value.trim();if(c){queue(c).catch(e=>note('[HATA] '+e.message));$('manualCmd').value='';}};
+$('sendBtn').onclick=()=>window.manual3();
 $('manualCmd').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendBtn').click();});
 $('clearBtn').onclick=()=>$('log').textContent='';
-$('posBtn').onclick=()=>{if(confirm('Gerçek RF konum paketi gönderilsin mi?'))queue('t').catch(e=>note('[HATA] '+e.message));};
-$('wxBtn').onclick=()=>{if(confirm('Gerçek RF WX paketi gönderilsin mi?'))queue('w').catch(e=>note('[HATA] '+e.message));};
-$('statusBtn').onclick=()=>{if(confirm('Gerçek RF Status paketi gönderilsin mi?'))queue('v').catch(e=>note('[HATA] '+e.message));};
-$('exportBtn').onclick=()=>{const json=JSON.stringify({format:'TA1FM-nrf52-Tracker-settings',schemaVersion:1,exportedAt:new Date().toISOString(),settings:snapshot()},null,2);const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='TA1FM_Tracker_Ayarlar.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);note('[YEDEK] JSON indirildi.');};
-$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>100000)throw Error('Yedek dosyası çok büyük');const data=JSON.parse(await f.text());if(data.format!=='TA1FM-nrf52-Tracker-settings'||data.schemaVersion!==1||!data.settings)throw Error('Geçerli TA1FM yedek dosyası değil');applySnapshot(data.settings);imported=true;note('[YEDEK] Ayarlar forma yüklendi. Cihaza yazılmadı; önce kontrol edip Yaz düğmesine basın.');}catch(err){alert('Yedek okunamadı: '+err.message);}finally{e.target.value='';}};
-$('oledWakeBtn').onclick=()=>queue('oled wake').catch(e=>note('[HATA] '+e.message));
-$('oledTestBtn').onclick=async()=>{
- if(!sawOledSettings){alert('OLED bilgisini veren destekli firmware gerekir. Önce Cihazdan Oku kullanın.');return;}
- if(!confirm('Seçili OLED sürücüsü 20 saniye denenecek. Bu sırada cihazın ekranını gözleyin. Devam?'))return;
- await queue('oled '+$('oledDriver').value).catch(e=>note('[OLED HATA] '+e.message));
-};
-$('oledConfirmBtn').onclick=()=>{
- if(confirm('Cihaz ekranında görüntü doğru mu? Yalnızca doğruysa onaylayın.'))
-   queue('oled confirm').catch(e=>note('[OLED HATA] '+e.message));
-};
-$('oledCancelBtn').onclick=()=>queue('oled cancel').catch(e=>note('[OLED HATA] '+e.message));
+$('posBtn').onclick=()=>{if(confirm('Gerçek RF konum paketi gönderilsin mi?'))wire3('t').catch(e=>note('[HATA] '+e.message));};
+$('wxBtn').onclick=()=>{if(confirm('Gerçek RF WX paketi gönderilsin mi?'))wire3('w').catch(e=>note('[HATA] '+e.message));};
+$('statusBtn').onclick=()=>{if(confirm('Gerçek RF Status paketi gönderilsin mi?'))wire3('v').catch(e=>note('[HATA] '+e.message));};
+// BETA4: explicit, versioned transfer layout. No application form or runtime readings in the export.
+const bkLayout=[["callsign",12],["oledDriver","B",{"sh1106":1,"ssd1306":2}],["utc","B"],["oledSleep","B"],["txPower","B"],["auto","B",{"off":0,"on":1,"always":2}],["wx","B",{"off":0}],["parkMin","B"],["symbol",2],["positionMode","B",{"fixed":0,"smart":1}],["fixedMin","B"],["statusMin","B",{"off":0}],["commentMin","B",{"off":0,"each":1}],["smart7","H"],["smart10","H"],["smart20","H"],["smart49","H"],["smart60","H"],["smart90","H"],["smartMotion","B",{"off":0,"on":1}],["beaconBattery","B",{"off":0,"on":1}],["comment",63],["status",63],["chip","B",{"SX1262":2,"SX1268":8}],["parkSymbol",2],["bleEnabled","B",{"off":0,"on":1}],["stationMode","B",{"tracker":0,"digi":1}],["digiBeaconMin","B"],["digiPath","B"],["digiLat","i"],["digiLon","i"],["presetTo",12],["presetList",201],["buzzerGPIO","b"],["buzzerEnabled","B",{"off":0,"on":1}],["oledWake","B",{"off":0,"on":1}],["oledSeconds","B"],["batteryFactor","f"]];
+const bkKeys=bkLayout.map(f=>f[0]),bkFormat='TA1FM-nrf52-Tracker-settings',bkBoard='TA1FM_MINIMESH_52840';
+const bkNames=Object.fromEntries(bkKeys.map((k,i)=>[k,['Çağrı işareti','OLED sürücüsü','UTC saat dilimi','Ekran uykusu','TX gücü','Otomatik yayın','WX aralığı','Park süresi','Sembol','Konum modu','Sabit aralık','Durum aralığı','Yorum aralığı','Smart 7','Smart 10','Smart 20','Smart 49','Smart 60','Smart 90','İlk hareket','APRS pil voltajı','Yorum','Durum metni','LoRa çipi','Park sembolü','Bluetooth','İstasyon modu','DIGI aralığı','DIGI yolu','Enlem','Boylam','Hazır mesaj alıcısı','Hazır mesajlar','Buzzer GPIO','Buzzer','OLED uyandırma','Bildirim süresi','Pil ölçüm katsayısı'][i]]));
+const bkList=ks=>ks.map(k=>bkNames[k]).join(', ');
+const bkObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
+function bkCheck(ok,msg){if(!ok)throw Error(msg)}
+function bkCrc(bytes){
+ let x=0xffffffff;
+ for(const b of bytes){x^=b;for(let i=0;i<8;i++)x=(x>>>1)^((x&1)?0xedb88320:0)}
+ return ((x^0xffffffff)>>>0).toString(16).toUpperCase().padStart(8,'0');
+}
+function bkDecimal(v){
+ for(let digits=0;digits<=9;digits++){
+   const str=v.toFixed(digits);
+   if(Math.fround(Number(str))===v)return str;
+ }
+ throw Error('Geçersiz pil katsayısı.');
+}
+function bkCodec(input,decode=false){
+ const bytes=decode?input:new Uint8Array(401), view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+ let at=0;const values={};
+ for(const [key,t,map] of bkLayout){
+   const n=typeof t==='number'?t:({B:1,b:1,H:2,i:4,f:4})[t];
+   if(typeof t==='number'){
+     if(decode){
+       let chunk=bytes.slice(at,at+n),end=chunk.indexOf(0);
+       if(end>=0){bkCheck(chunk.slice(end).every(x=>x===0),'Metin dolgusu bozuk.');chunk=chunk.slice(0,end)}
+       values[key]=String.fromCharCode(...chunk);
+     }else{
+       const chunk=new TextEncoder().encode(input[key]);
+       bkCheck(chunk.length<=n,bkNames[key]+' çok uzun.');bytes.set(chunk,at);
+     }
+   }else{
+     const type=({B:'Uint8',b:'Int8',H:'Uint16',i:'Int32',f:'Float32'})[t];
+     if(decode){
+       const v=view['get'+type](at,true),label=map&&Object.keys(map).find(k=>map[k]===v);
+       values[key]=label??(t==='i'?(v/1e5).toFixed(5):t==='f'?bkDecimal(v):String(v));
+     }else{
+       const val=input[key],v=map&&Object.hasOwn(map,val)?map[val]:Number(val);
+       view['set'+type](at,t==='i'?Math.round(v*1e5):v,true);
+     }
+   }
+   at+=n;
+ }
+ bkCheck(at===bytes.length,'Yedek veri uzunluğu hatalı.');
+ return decode?values:bytes;
+}
+function bkValidate(s){
+ const call=x=>x!=='NOCALL'&&/^[A-Z0-9]{3,6}(?:-(?:[0-9]|1[0-5]))?$/.test(x);
+ const one=(k,options)=>bkCheck(options.includes(s[k]),bkNames[k]+' geçersiz.');
+ for(const k of bkKeys)bkCheck(typeof s[k]==='string'&&/^[ -~]*$/.test(s[k]),bkNames[k]+' veri tipi veya metni hatalı.');
+ for(const [k,t,m] of bkLayout)if(m&&!['wx','statusMin','commentMin'].includes(k))one(k,Object.keys(m));
+ one('utc',['0','3']);one('oledSleep',['0','1','2','3','4','5','6']);
+ one('parkMin',['1','3','5']);one('fixedMin',['1','3','5','10','15']);
+ one('digiPath',['1','2']);one('digiBeaconMin',['10','15','30','60']);
+ one('wx',['off','15','30','60']);one('statusMin',['off','15','30','60']);one('commentMin',['off','each','15','30','60']);
+ one('buzzerGPIO',['-1','6','8','33','34','39']);one('oledSeconds',['15','30','60']);
+ bkCheck(s.buzzerEnabled==='off'||s.buzzerGPIO!=='-1','Buzzer için izinli bir GPIO gerekli.');
+ bkCheck(call(s.callsign)||(s.callsign==='NOCALL'&&s.auto==='off'&&s.stationMode==='tracker'),'Çağrı işareti veya istasyon modu geçersiz.');
+ bkCheck(/^(?:[1-9]|1[0-9]|2[0-2])$/.test(s.txPower),'TX gücü 1–22 dBm olmalı.');
+ for(const k of ['symbol','parkSymbol'])bkCheck(/^[\\/][!-~]$/.test(s[k]),bkNames[k]+' geçersiz.');
+ for(const k of ['comment','status'])bkCheck(s[k].length>0&&s[k].length<=62&&!/[|~]/.test(s[k]),bkNames[k]+' geçersiz.');
+ const rates=['smart7','smart10','smart20','smart49','smart60','smart90'];
+ for(const [i,k]of rates.entries())bkCheck(/^[1-9]\d{1,3}$/.test(s[k])&&+s[k]>=(i?10:15)&&+s[k]<=(i?+s[rates[i-1]]:3600),bkNames[k]+' aralığı geçersiz.');
+ for(const k of ['digiLat','digiLon'])bkCheck(/^-?\d{1,3}(?:\.\d{1,5})?$/.test(s[k])&&Math.abs(+s[k])<=(k==='digiLat'?90:180)&&(s.stationMode!=='digi'||+s[k]!==0),bkNames[k]+' geçersiz.');
+ bkCheck(!s.presetTo||call(s.presetTo),'Hazır mesaj alıcısı geçersiz.');
+ if(s.presetList){
+  const a=s.presetList.split('|');
+  bkCheck(s.presetTo&&s.presetList.length<=200&&a.length<=6&&a.every(x=>x.length>=1&&x.length<=62&&!/[~{}]/.test(x)),'Hazır mesaj listesi geçersiz.');
+ }
+ bkCheck(/^[1-5](?:\.\d{1,9})?$/.test(s.batteryFactor)&&+s.batteryFactor>=1&&+s.batteryFactor<=5,'Pil ölçüm katsayısı 1–5 olmalı.');
+ return s;
+}
+function bkFileCrc(d){
+ const canonical=[d.format,d.schemaVersion,d.firmwareVersion,d.exportedAt,d.hardware.board,d.hardware.chip,d.hardware.oled,bkKeys.map(k=>d.settings[k])];
+ return bkCrc(new TextEncoder().encode(JSON.stringify(canonical)));
+}
+function bkParse(text){
+ const d=JSON.parse(text);
+ const tokens=text.match(/"(?:[^"\\]|\\.)*"\s*:?/g)||[];
+ const names=tokens.filter(x=>x.endsWith(':')).length;
+ const total=o=>bkObj(o)?Object.keys(o).length+Object.values(o).filter(bkObj).reduce((a,k)=>a+Object.keys(k).length,0):0;
+ bkCheck(names===total(d),'Yinelenen veya beklenmeyen alanlar.');
+ bkCheck(bkObj(d)&&d.format===bkFormat&&[1,2].includes(d.schemaVersion)&&bkObj(d.settings),'Tanımsız yedek biçimi veya sürümü.');
+ const entries=Object.entries(d.settings);
+ bkCheck(entries.length&&entries.every(([k,v])=>bkKeys.includes(k)&&typeof v==='string'),'Boş yedek, bilinmeyen alan veya geçersiz veri tipi.');
+ if(d.exportedAt!==undefined)bkCheck(typeof d.exportedAt==='string'&&Number.isFinite(Date.parse(d.exportedAt)),'Yedek tarihi geçersiz.');
+ if(d.schemaVersion===2){
+   bkCheck(Object.keys(d).length===7 && bkObj(d.hardware) && Object.keys(d.hardware).length===3,'Sürüm 2 dosya yapısı geçersiz.');
+   bkCheck(entries.length===bkKeys.length&&typeof d.exportedAt==='string','Sürüm 2 yedeği eksik. Kayıt yapılmadı.');
+   bkCheck(typeof d.firmwareVersion==='string'&&/^V\d+\.\d+\.\d+_[A-Z0-9]+$/.test(d.firmwareVersion),'Firmware sürümü geçersiz.');
+   bkCheck(bkObj(d.hardware)&&d.hardware.board===bkBoard&&['SX1268','SX1262','unknown'].includes(d.hardware.chip)&&['sh1106','ssd1306','unknown'].includes(d.hardware.oled),'Donanım bilgisi uyumsuz.');
+   bkCheck(d.crc32===bkFileCrc(d),'Yedek CRC kontrolü başarısız.');
+   bkValidate(d.settings);
+ }else{
+   bkCheck(Object.keys(d).every(k=>['format','schemaVersion','exportedAt','settings'].includes(k)),'Eski yedek başlığı uyumsuz.');
+ }
+ return d;
+}
+function bkTarget(old,d){
+ const src=d.settings,missing=bkKeys.filter(k=>!Object.hasOwn(src,k));
+ const next=bkValidate({...old.settings,...src});
+ const hw=old.hardware;
+ if(d.hardware)for(const k of ['board','chip','oled'])bkCheck(d.hardware[k]==='unknown'||d.hardware[k]===hw[k],'Yedek başka donanıma ait: '+k);
+ if(next.chip!==old.settings.chip||next.txPower!==old.settings.txPower)bkCheck(hw.chip===next.chip,'LoRa çipi ve TX gücü etkin sürücüyle uyumsuz.');
+ if(next.oledDriver!==old.settings.oledDriver)bkCheck(hw.oled===next.oledDriver,'OLED sürücüsü hedef ekranla uyumsuz.');
+ const bytes=bkCodec(next),canonical=bkCodec(bytes,true);
+ return {bytes,missing,settings:canonical,changed:bkKeys.filter(k=>canonical[k]!==old.settings[k])};
+}
+function bkStatus(msg){$('backupStatus').textContent=msg;note('[YEDEK] '+msg)}
+async function bkRead(){
+ const lines=[];
+ await ask3('bk4 read',line=>{
+   if(!line.startsWith('BK4|'))return false;
+   if(line==='BK4|END')return true;
+   if(lines.length<10)lines.push(line);return false;
+ },18000);
+ const m=(lines.shift()||'').match(/^BK4\|META\|([1-9]\d{0,9})\|([A-F0-9]{8})\|(V\d+\.\d+\.\d+_[A-Z0-9]+)\|TA1FM_MINIMESH_52840\|([028])\|([012])$/);
+ bkCheck(m&&lines.length===7,'Eksik veya uyumsuz cihaz yanıtı.');
+ const bytes=new Uint8Array(401);let at=0;
+ for(const line of lines){
+   const p=line.match(/^BK4\|DATA\|(\d+)\|([0-9A-F]+)$/);
+   bkCheck(p&&+p[1]===at&&p[2].length===2*Math.min(64,401-at),'Yedek parçaları eksik veya sıra hatalı.');
+   for(let i=0;i<p[2].length;i+=2)bytes[at++]=parseInt(p[2].slice(i,i+2),16);
+ }
+ bkCheck(at===401&&bkCrc(bytes)===m[2],'Cihaz yanıtında CRC hatası.');
+ const hardware={board:bkBoard,chip:({0:'unknown',2:'SX1262',8:'SX1268'})[m[4]],oled:['unknown','sh1106','ssd1306'][+m[5]]};
+ return {settings:bkValidate(bkCodec(bytes,true)),seq:+m[1],hardware,firmwareVersion:m[3],crc:m[2]};
+}
+function bkFile(old){
+ const d={format:bkFormat,schemaVersion:2,firmwareVersion:old.firmwareVersion,exportedAt:new Date().toISOString(),hardware:old.hardware,settings:old.settings};
+ d.crc32=bkFileCrc(d);return d;
+}
+
+let backupRunning=false;
+function bkShow(s,seq){
+ applySnapshot({...s,auto:s.auto==='always'?'on':s.auto});
+ if(kind3()==='ble'){
+   bleDeviceSnapshot={...snapshot(),seq:String(seq)};deviceSnapshot=null;bleUpdateLockButtons();
+ }else{
+   deviceSnapshot=snapshot();usbDetectedChip=s.chip;directSequence=seq;
+   directStatus='ACTIVE';firmwareMode='direct';sawOledSettings=sawSmartSettings=true;setOledButtons();
+ }
+ $('quickRecipient').value=s.presetTo;$('quickList').value=s.presetList;$('quickList').oninput?.();
+ $('notiPin').value=s.buzzerGPIO==='-1'?'':s.buzzerGPIO;
+ $('notiBuzzer').checked=s.buzzerEnabled==='on';$('notiWake').checked=s.oledWake==='on';$('notiSeconds').value=s.oledSeconds;
+ window.bkFactorUpdate?.(Number(s.batteryFactor));
+}
+async function backup4(file){
+ if(backupRunning||busy3||request3||stage3||bleSaveBusy||bleCfgCollect||readRequestActive){bkStatus('Önceki işlem bitince tekrar deneyin.');return}
+ const src=kind3(),epoch=epoch3;
+ if(!src){bkStatus('USB veya BLE ile BETA4 cihaza bağlanın.');return}
+ const connected=()=>src===kind3()&&epoch===epoch3;
+ backupRunning=busy3=true;
+ $('exportBtn').disabled=$('importFile').disabled=true;
+ let expected=null,old=null,commitSent=false,staged=false,readBack=null;
+ try{
+   let input;
+   if(file){
+     bkCheck(file.size>0&&file.size<=100000,'Dosya boş veya çok büyük.');
+     input=bkParse(await file.text());
+   }
+   bkCheck(connected(),'Bağlantı değişti.');
+   bkStatus('Cihazın kalıcı kaydı okunuyor…');
+   old=await bkRead();
+   bkCheck(connected(),'Bağlantı değişti.');
+   if(!file){
+     const d=bkFile(old);
+     const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+     const a=document.createElement('a');a.href=url;a.download='TA1FM_Ayarlar_'+d.exportedAt.replace(/[:.]/g,'-')+'.json';a.click();
+     setTimeout(()=>URL.revokeObjectURL(url),2000);
+     bkStatus('38 kalıcı ayar okundu. JSON indirmesi başlatıldı.');return;
+   }
+   expected=bkTarget(old,input);
+   const {missing,changed,bytes,settings}=expected;
+   const kept=missing.length?'\nDosyada yok, cihazdaki değerler korunacak: '+bkList(missing)+'.':'';
+   if(!changed.length){bkStatus('Kayıtlı değerler aynı. Yazma yapılmadı.'+kept);return}
+   const summary=changed.map(k=>bkNames[k]+': '+settings[k]).join('\n');
+   const prompt=(input.schemaVersion===1?'Eski yedek (v1). Donanım bilgisi yok. Hedef sürücüler kontrol edildi.\n':'')+
+    'Tek flash kaydıyla değişecek alanlar ('+changed.length+'):\n'+summary+kept+
+    (settings.bleEnabled==='off'&&src==='ble'?'\nDoğrulama sonrasında BLE bağlantısı kapanacak.':'')+
+    '\nFormdaki kaydedilmemiş düzenlemeler yenilenecek. Geri yüklemeyi onaylıyor musunuz?';
+   if(!confirm(prompt)){bkStatus('İptal edildi. Hiçbir ayar yazılmadı.'+kept);return}
+   bkCheck(connected(),'Bağlantı değişti.');
+   const crc=bkCrc(bytes);
+   busy3=false;
+   await guard3(async()=>{
+     staged=true;
+     await ask3('bk4 begin '+old.seq+' '+crc,/^BK4\|READY$/);
+     for(let i=0;i<bytes.length;i+=64){
+       const part=bytes.slice(i,i+64),hex=Array.from(part,x=>x.toString(16).toUpperCase().padStart(2,'0')).join('');
+       bkCheck(connected(),'Bağlantı değişti.');
+       bkStatus('RAM taslağı aktarılıyor · '+(1+i/64)+'/7');
+       await ask3('bk4 part '+i+' '+hex,t=>t==='BK4|PART|'+(i+part.length));
+     }
+     bkCheck(connected(),'Bağlantı değişti.');
+     commitSent=true;
+     const ack=await ask3('confirm bk4 save',/^BK4\|SAVED\|/);
+     staged=false;
+     bkCheck(ack==='BK4|SAVED|'+(old.seq+1)+'|'+crc,'Kayıt sıra numarası veya CRC uyuşmuyor.');
+     bkStatus('Flash kaydı yeniden okunuyor…');
+     readBack=await bkRead();
+   });
+   busy3=true;
+   const failed=bkKeys.filter(k=>readBack.settings[k]!==settings[k]);
+   bkCheck(readBack.seq===old.seq+1&&readBack.crc===crc&&!failed.length,'Geri okuma farklı.');
+   bkShow(readBack.settings,readBack.seq);
+   bkStatus('✓ '+changed.length+' ayar değişti. 38 alan flash üzerinden doğrulandı.'+kept+
+     (settings.bleEnabled==='off'&&src==='ble'?' BLE kapanacak.':''));
+ }catch(e){
+   busy3=true;
+   if(staged&&connected()){
+     try{await ask3('bk4 cancel',/^BK4\|CANCEL$/,3500)}catch{}
+   }
+   let detail='Yazma komutu gönderilmedi.';
+   if(commitSent){
+     if(!readBack&&connected()){try{readBack=await bkRead()}catch{}}
+     if(readBack){
+       const ok=expected.changed.filter(k=>readBack.settings[k]===expected.settings[k]);
+       const bad=bkKeys.filter(k=>readBack.settings[k]!==expected.settings[k]);
+       detail='Hedefle eşleşen değişiklikler: '+(bkList(ok)||'yok')+'. Eşleşmeyen alanlar: '+(bkList(bad)||'yok')+'.';
+     }else detail='Kayıt sonucu belirsiz. Bağlanıp tekrar okuyun. Doğrulanamayan alanlar: '+bkList(expected.changed)+'.';
+   }
+   bkStatus('⚠ '+e.message+' '+detail);
+ }finally{
+   backupRunning=busy3=false;$('exportBtn').disabled=$('importFile').disabled=false;
+ }
+}
+$('exportBtn').onclick=()=>backup4(null);
+$('importFile').onchange=async e=>{const f=e.target.files?.[0];try{if(f)await backup4(f)}finally{e.target.value=''}};
+$('oledWakeBtn').onclick=()=>wire3('oled wake').catch(report3);
+$('oledTestBtn').onclick=()=>{if(confirm('Seçilen ekranı 20 saniye denemek istiyor musunuz?'))guard3(()=>wire3('oled '+$('oledDriver').value)).catch(report3)};
+$('oledConfirmBtn').onclick=()=>{if(confirm('Görüntü doğru mu? Seçimi kalıcı olarak kaydetmek istiyor musunuz?'))guard3(()=>ask3('confirm oled confirm',/^WRITE\|VERIFIED/)).catch(report3)};
+$('oledCancelBtn').onclick=()=>wire3('oled cancel').catch(report3);
+
+
+
+
+
+
+
+
+
+
 $('saveBtn').onclick=async()=>{
  const s=snapshot(),call=s.callsign.trim().toUpperCase(),cm=s.comment.trim(),st=s.status.trim();
   if(!/^[\\/][!-~]$/.test(s.symbol)||!/^[\\/][!-~]$/.test(s.parkSymbol)){alert('APRS sembolleri / veya \\ ile başlayan iki karakter olmalı.');return;}
  if(!/^[A-Z0-9]{1,8}(?:-\d{1,2})?$/.test(call)||call==='NOCALL'){alert('Geçerli çağrı işareti girin (ör. NOCALL-9).');return;}
  if(/[\r\n]/.test(cm+st)){alert('Metinlerde satır sonu olamaz.');return;}
  if(!/^[\x20-\x7E]*$/.test(cm+st)){alert('Comment ve Status için şimdilik ASCII karakter kullanın (Türkçe özel karakter kullanmayın).');return;}
-  if(s.chip!==usbDetectedChip && usbDetectedChip!=='UNIVERSAL'){alert('LoRa çip değişimini BLE kaydetme panelinden yapın; sonra cihazı yeniden başlatın.');return;}
+
   if(!deviceSnapshot){alert('Önce üstteki "Ayarları oku" düğmesiyle mevcut ayarları alın. Böylece gereksiz flash yazma önlenir.');return;}
  const pw=Number(s.txPower);
  if(!Number.isInteger(pw)||pw<1||pw>22){alert('TX gücü 1 ile 22 arasında tam sayı olmalıdır.');$('txPower').focus();return;}
@@ -249,7 +611,7 @@ $('saveBtn').onclick=async()=>{
   } else if(!sawOledSettings){alert('OLED ayarları okunamadı. Önce cihazı yeniden okutun.');return;}
  const oledChanged = sawOledSettings && s.oledDriver!==deviceSnapshot.oledDriver;
  const commands=[...(sawOledSettings?[['oledSleep','sleep '+s.oledSleep]]:[]),['callsign','c '+call],['positionMode','f '+s.positionMode],['fixedMin','i '+s.fixedMin],['wx','x '+s.wx],['statusMin','z '+s.statusMin],['commentMin','j '+s.commentMin],['parkMin','k '+s.parkMin],['symbol','symbol '+s.symbol],['parkSymbol','parksymbol '+s.parkSymbol],['comment','comment '+cm],['status','status '+st],['auto','a '+s.auto],['txPower','power '+s.txPower]];
- // V1.1.x sabit DIGI / BLE USB ayarlarini mevcut komutlar ile fark bazli kaydet.
+ if(s.chip!==deviceSnapshot.chip)commands.push(['chip','chip '+s.chip.toLowerCase()]);
  for(const [k,c] of [['digiLat','digi lat '+s.digiLat],['digiLon','digi lon '+s.digiLon],['digiBeaconMin','digi beacon '+s.digiBeaconMin],['digiPath','digi path '+s.digiPath],['stationMode','mode '+s.stationMode],['bleEnabled','ble '+s.bleEnabled]]){
   if(s[k]!==deviceSnapshot[k])commands.push([k,c]);
  }
@@ -260,7 +622,7 @@ $('saveBtn').onclick=async()=>{
  const changed=commands.filter(([key])=> key==='smartIntervals'||s[key]!==deviceSnapshot[key]);
  if(!changed.length && !oledChanged){note('[YAZMA] Değişen ayar yok. Flash yazılmadı.');return;}
  if(!confirm('OLED dahil toplam '+(changed.length+(oledChanged?1:0))+' değişiklik kalıcı kaydedilecek. Devam?'))return;
- $('saveBtn').disabled=true;let count=0;
+ if(busy3||request3)return;busy3=true;$('saveBtn').disabled=true;let count=0;
  try{
   // Tek Kaydet: OLED surucusunu deneme + onay komutlariyla otomatik kalici kaydet.
   // Bu akista kullanicinin ayri 20 saniyelik butonlara basmasi gerekmez.
@@ -274,12 +636,12 @@ $('saveBtn').onclick=async()=>{
     note('[OLED] Surucu tipi kalici kaydedildi: '+s.oledDriver.toUpperCase());
     count++;
   }
-  for(const [key,cmd] of changed){await queue(cmd);count++;await delay(1100);}
+  for(const [key,cmd] of changed){await ask3('confirm '+cmd,/^WRITE\|VERIFIED/);count++;}
    if(firmwareMode==='direct'){await queue('flash?');await delay(260);}
    await queue('p');
-   note('[YAZMA] '+count+' komut iletildi. Başarılı kayıt için cihazın [DIRECT] SAVED yanıtını ve yeniden başlatma sonrası değerleri doğrulayın.');
- }catch(e){note('[HATA] '+count+' komuttan sonra durdu: '+e.message);}
- finally{if(port)$('saveBtn').disabled=false;}
+   note('[YAZMA] '+count+' kayıt doğrulandı.');$('settingsStatus').textContent='✓ '+count+' kayıt doğrulandı.';
+ }catch(e){report3(e);}
+ finally{busy3=false;if(port)$('saveBtn').disabled=false;}
 };
 if(!('serial'in navigator))$('browserNotice').textContent='Bu tarayıcıda USB seri bağlantısı yok; Bluetooth panelini Android Chrome ile HTTPS üzerinde kullanabilirsiniz. USB ayarları için masaüstü Chrome/Edge gerekir.';
 
@@ -299,7 +661,7 @@ function bleSetConnection(connected,message){setTimeout(unifiedConnectionUpdate,
   $('bleConnectBtn').disabled=connected;
   for(const id of ['bleDisconnectBtn','bleInfoBtn','blePingBtn','bleCfgReadBtn'])$(id).disabled=!connected;
   if(!connected)bleSetLockClosed();
-  $('bleSaveToggle').disabled=!connected;
+
   bleUpdateLockButtons();
   $('bleState').textContent=connected?'● BLE bağlı':'● BLE bağlı değil';
   $('bleState').classList.toggle('online',connected);
@@ -308,7 +670,7 @@ function bleSetConnection(connected,message){setTimeout(unifiedConnectionUpdate,
 }
 function bleLine(line){
   const msg=line.trim(); if(!msg)return;
-  bleNote('← '+msg);unifiedLine(msg,'ble');
+  if(route3(msg,'ble'))return;bleNote('← '+msg);unifiedLine(msg,'ble');
   bleHandleResponse(msg);
   let m=msg.match(/^INFO\|([^|]+)\|(SX1262|SX1268)\|GPS=([01])\|SAT=(\d+)\|RF=(OK|ERR)\|BAT=(\d+(?:\.\d+)?)$/);
   if(m){
@@ -414,37 +776,40 @@ let bleCfgCollect=null;
 let bleWaiters=[];
 let bleSaveBusy=false;
 let bleLockOpen=false;
-let bleLockDeadline=0;
-function bleSetLockClosed(){
-  bleLockOpen=false;bleLockDeadline=0;
-  $('bleLockStatus').textContent='Kapalı';
-  $('bleSaveToggle').checked=false;
-  bleUpdateLockButtons();
-}
-function bleSetLockOpen(){
-  bleLockOpen=true;
-  $('bleLockStatus').textContent='Açık';
-  $('bleSaveToggle').checked=true;
-  bleUpdateLockButtons();
-}
-function bleUpdateLockButtons(){
-  const connected=!!bleServer?.connected;
-  $('bleSaveToggle').disabled=!connected||bleSaveBusy;
-  $('bleCfgSaveBtn').disabled=!connected||!bleLockOpen||!bleDeviceSnapshot||bleSaveBusy;
-}
-$('bleSaveToggle').onchange=async e=>{
-  const desired=e.target.checked;
-  e.target.disabled=true;
-  try{
-    const response=bleWait(desired?'LOCK|OPEN|':'LOCK|CLOSED',13000);
-    await bleSend(desired?'cfg enable on':'cfg enable off');
-    await response;
-  }catch(err){bleSetLockClosed();$('bleCfgState').textContent='⚠ Kayıt anahtarı değiştirilemedi: '+err.message;}
-  bleUpdateLockButtons();
-};
+function bleSetLockClosed(){bleLockOpen=false;bleUpdateLockButtons()}
+function bleSetLockOpen(){bleLockOpen=true;bleUpdateLockButtons()}
+function bleUpdateLockButtons(){$('bleCfgSaveBtn').disabled=!bleServer?.connected||!bleDeviceSnapshot||bleSaveBusy;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const bleEditableKeys=['callsign','auto','positionMode','fixedMin','symbol','wx',
  'statusMin','commentMin','parkMin','parkSymbol','chip','comment','status','txPower','smartMotion',
- 'beaconBattery','oledDriver','oledSleep'];
+ 'beaconBattery','oledDriver','oledSleep','bleEnabled','stationMode','digiBeaconMin','digiPath','digiLat','digiLon'];
 function bleRejectWaiters(msg){
  for(const w of bleWaiters.splice(0)){clearTimeout(w.timer);w.reject(Error(msg));}
 }
@@ -470,7 +835,7 @@ function bleReadForm(data){
    ['smart7','smart10','smart20','smart49','smart60','smart90'].forEach((k,i)=>v[k]=a[i]);
  }}
  for(const k of ['wx','statusMin','commentMin'])if(v[k]==='0')v[k]='off';
-  if(data.parkSymbol)v.parkSymbol=data.parkSymbol;
+  if(v.commentMin==='1')v.commentMin='each';if(data.parkSymbol)v.parkSymbol=data.parkSymbol;
   if(data.chip)v.chip=data.chip;
   if(data.symbol)v.symbol=data.symbol;
  applySnapshot(v);
@@ -502,10 +867,10 @@ function bleHandleResponse(line){
   }else if(/^LOCK\|OPEN(?:\|\d+)?$/.test(line)){
    const seconds=line.split('|')[2]||'180';
    bleSetLockOpen(seconds);
-    $('bleCfgState').textContent='Kaydetme açık.';
+    
  }else if(line==='LOCK|CLOSED'){
    bleSetLockClosed();
-   $('bleCfgState').textContent='🔒 Yazma kilidi kapalı.';
+   
  }else if(line.startsWith('ACK|SAVE|')){
    bleSetLockClosed();
    $('bleCfgState').textContent='✓ Tek Direct Flash kaydı başarılı: '+line;
@@ -538,22 +903,22 @@ function bleCheckForm(s){
  return s;
 }
 async function bleReadSettings(){
- if(bleSaveBusy)throw Error('Kaydetme sürüyor.');
+ if(bleSaveBusy||backupRunning)throw Error('Kaydetme sürüyor.');
  bleDeviceSnapshot=null;bleCfgCollect=null;
  bleUpdateLockButtons();
  $('bleCfgState').textContent='BLE ayarları isteniyor…';
  const done=bleWait('CFG|END',18000);
  await bleSend('cfg?');await done;
- if(!bleDeviceSnapshot)throw Error('Ayar cevabı tam değil. V0.9.22 yüklü mü?');
+ if(!bleDeviceSnapshot)throw Error('Ayar cevabı tam değil. Bağlantıyı ve sürümü kontrol edin.');
 }
 $('bleCfgReadBtn').onclick=()=>bleReadSettings().catch(e=>{
  $('bleCfgState').textContent='⚠ '+e.message;bleNote('[BLE CFG HATA] '+e.message);
 });
 $('bleCfgSaveBtn').onclick=async()=>{
- if(bleSaveBusy)return;
+ if(busy3||bleSaveBusy)return;
  try{
   if(!bleServer?.connected||!bleDeviceSnapshot)throw Error('Önce üstteki Ayarları oku düğmesiyle cihazın ayarlarını yükleyin.');
-  if(!bleLockOpen)throw Error('Önce Kaydetme açık anahtarını etkinleştirin.');
+
   const s=bleCheckForm(snapshot()), old=bleDeviceSnapshot;
   const cmd=[];
   for(const k of bleEditableKeys)if(s[k]!==old[k])cmd.push([k,s[k]]);
@@ -561,25 +926,25 @@ $('bleCfgSaveBtn').onclick=async()=>{
   if(speed.some(k=>s[k]!==old[k]))cmd.push(['smart',speed.map(k=>s[k]).join(',')]);
   if(!cmd.length){$('bleCfgState').textContent='Değişiklik yok; flash yazılmadı.';return;}
   if(!confirm(cmd.length+' değişiklik TEK Direct Flash kaydıyla uygulanacak.'+(s.oledDriver!==old.oledDriver?' OLED sürücüsü beklemeden kaydedilecek. Yanlış seçimde ekran siyah kalabilir; açılışta tuşu 3 sn basılı tutarak düzeltebilirsin.':'')+(s.chip!==old.chip?' LoRa çipi değiştiği için cihazın yeniden başlatılması gerekecek.':'')+' Devam edilsin mi?'))return;
-  bleSaveBusy=true;bleUpdateLockButtons();
+  await guard3(async()=>{bleSaveBusy=true;bleUpdateLockButtons();
   $('bleCfgState').textContent='Değişiklikler RAM taslağına hazırlanıyor…';
-  const begun=bleWait('ACK|BEGIN|READY');await bleSend('cfg begin');await begun;
+  await ask3('cfg begin',/^ACK\|BEGIN\|READY$/);
   for(let i=0;i<cmd.length;i++){
     const [key,val]=cmd[i];
-    const ack=bleWait('ACK|'+key+'|STAGED');
-    await bleSend('set '+key+' '+val);await ack;
+
+    await ask3('set '+key+' '+val,t=>t==='ACK|'+key+'|STAGED');
     $('bleCfgState').textContent='RAM taslağı: '+(i+1)+'/'+cmd.length+' değişiklik hazır.';
   }
-  const saved=bleWait('ACK|SAVE|',18000);
-  await bleSend('cfg save');await saved;
+
+  await ask3('confirm cfg save',/^ACK\|SAVE\|[0-9]+$/);});
   $('bleCfgState').textContent='✓ Flash kayıt başarılı.'+(s.chip!==old.chip?' LoRa çipini etkinleştirmek için cihazı yeniden başlatın.':'')+' Ayarlar tekrar okunuyor…';
   bleSaveBusy=false;
-  await bleReadSettings();
+  if(s.bleEnabled!=='off'){try{await bleReadSettings()}catch(e){$('bleCfgState').textContent='Kayıt onaylandı. Tekrar okuma başarısız: '+e.message;return;}$('bleCfgState').textContent='✓ Flash kaydı doğrulandı, ayarlar yeniden okundu.';}else $('bleCfgState').textContent='✓ Kaydedildi. BLE kapanıyor.';
   if(s.chip!==old.chip) $('bleCfgState').textContent='✓ LoRa çipi kaydedildi. Yeni çipin etkinleşmesi için cihazı kapatıp açın.';
  }catch(e){
    $('bleCfgState').textContent='⚠ Kayıt tamamlanmadı: '+e.message;
    bleNote('[BLE YAZMA HATA] '+e.message);
-   if(bleServer?.connected)bleSend('cfg cancel').catch(()=>{});
+
  }finally{
    bleSaveBusy=false;
    bleUpdateLockButtons();
@@ -597,11 +962,80 @@ const which=()=>bleServer?.connected?'ble':(port?.readable?'usb':'');
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 let unifiedPending={},inbox=[],outbox=[],pendingOutgoing=null,inboxExpected=null,lastPresetLength=0,seenParts=new Set(),parts=['','','',''];
 function setText(id,str){const e=U(id);if(e)e.textContent=str;}
-function send(cmd){return which()==='ble'?bleSend(cmd):which()==='usb'?queue(cmd):Promise.reject(Error('Önce cihazı bağla.'))}
+function send(cmd){if(backupRunning)return Promise.reject(Error('Yedek işlemi sürüyor.'));return which()==='ble'?bleSend(cmd):which()==='usb'?queue(cmd):Promise.reject(Error('Önce cihazı bağla.'))}
 function err(e){note('[PANEL] '+(e?.message||e));setText('settingsStatus',String(e?.message||e));}
-window.unifiedConnectionUpdate=function(){const w=which();setText('topConn',w==='ble'?'BLE bağlı':w==='usb'?'USB bağlı':'Bağlı değil');U('topConn').classList.toggle('ok',!!w);U('topBle').disabled=!!w;U('topUsb').disabled=!!w;U('topDisconnect').disabled=!w;U('topPing').disabled=!w;setText('msgConnection',w?w.toUpperCase()+' • hazır':'Bağlı değil');document.querySelectorAll('.connection-needed').forEach(e=>e.disabled=!w);};
+
+const factorInput=U('batteryFactor');
+let factorLink='',factorValue=null,factorPhase='',factorTimer=0,factorExpected=null,factorEpoch=0;
+function factorNumber(text){
+ const t=String(text).trim().replace(',','.');
+ if(!/^\d+(?:\.\d{1,4})?$/.test(t)||Number(t)<1||Number(t)>5)throw Error('1,00 ile 5,00 arasında, en fazla dört ondalık basamaklı bir değer girin.');
+ return Number(t);
+}
+function factorUI(message){
+ const busy=!!factorPhase,disabled=!factorLink||busy||factorValue===null;
+ factorInput.disabled=disabled;
+ U('factorDefault').disabled=disabled;
+ U('factorRead').disabled=!factorLink||busy;
+ U('factorSave').disabled=disabled;
+ setText('factorState',message);
+}
+function factorEnd(message){
+ clearTimeout(factorTimer);factorPhase='';factorEpoch++;factorUI(message);
+}
+function factorRequest(phase){
+ clearTimeout(factorTimer);
+ const id=++factorEpoch;
+ factorPhase=phase;
+ factorUI(phase==='write'?'Katsayı kaydediliyor…':phase==='verify'?'Kayıt doğrulanıyor…':'Katsayı okunuyor…');
+ factorTimer=setTimeout(()=>{if(id===factorEpoch)factorEnd(phase==='read'?'Katsayı okunamadı. BETA4 desteğini kontrol edin.':'Kayıt doğrulanamadı. Katsayıyı yeniden okuyun.');},10000);
+ send(phase==='write'?'battery factor '+factorExpected.toFixed(4):'battery?').catch(e=>{if(id===factorEpoch)factorEnd('İletişim hatası: '+e.message)});
+}
+function factorConnect(w){
+ if(w===factorLink)return;
+ const pending=factorPhase==='write'||factorPhase==='verify';
+ factorLink=w;factorValue=null;factorInput.value='';
+ factorEnd(pending?'Bağlantı kesildi. Kayıt doğrulanamadı.':w?'Katsayı bekleniyor…':'Cihaz bağlı değil.');
+ if(w){const id=factorEpoch;setTimeout(()=>{if(id===factorEpoch&&which()===w&&!backupRunning)factorRequest('read')},w==='usb'?1600:900)}
+}
+function factorLine(t,source){
+ if(factorPhase==="saving"||!factorPhase||source!==factorLink)return;
+ if(/^\[BATTERY\] (?:ERR|SAVE FAILED|SAVE FAILED;)/.test(t)){
+  factorEnd(t.includes('LOCKED')?'Yazma izni kapalı. Kaydı yeniden deneyin.':'Katsayı kaydedilemedi. '+t);return;
+ }
+ const m=t.match(/^\[BATTERY\] (SAVED )?factor=([0-9.]+)(?:\s|$)/);
+ if(!m||!!m[1]!== (factorPhase==='write'))return;
+ let n;try{n=factorNumber(m[2])}catch(e){factorEnd('Geçersiz cihaz yanıtı.');return}
+ if(m[1]){
+  if(source==='ble')bleSetLockClosed();
+  if(n!==factorExpected){factorEnd('Kayıt yanıtı girilen değerle uyuşmuyor.');return}
+  factorRequest('verify');return;
+ }
+ factorValue=n;factorInput.value=String(n).replace('.',',');
+ factorEnd(factorPhase==='verify'?(n===factorExpected?'✓ Pil katsayısı kaydedildi ve doğrulandı.':'⚠ Kayıt doğrulanamadı. Cihazdaki değer gösteriliyor.'):'Pil katsayısı cihazdan okundu.');
+}
+window.bkFactorUpdate=n=>{factorValue=n;factorInput.value=String(Number(n.toFixed(4))).replace('.',',');factorEnd('Kayıtlı katsayı doğrulandı.');};
+U('factorRead').onclick=()=>factorRequest('read');
+U('factorDefault').onclick=()=>{factorInput.value='1,73';factorUI('Varsayılan değer seçildi. Uygulamak için katsayıyı kaydedin.')};
+factorInput.oninput=()=>factorUI('Değişiklik henüz kaydedilmedi.');
+U('factorSave').onclick=()=>{
+ if(factorPhase||factorValue===null||which()!==factorLink)return;
+ try{factorExpected=factorNumber(factorInput.value)}catch(e){factorUI(e.message);return}
+ if(factorExpected===factorValue){factorUI('Değer değişmedi.');return}
+ if(!confirm('Pil ölçüm katsayısı '+factorExpected+' olarak kaydedilsin mi?'))return;
+ factorPhase='saving';factorUI('Kayıt doğrulanıyor…');
+ guard3(async()=>{
+   const val=factorExpected.toFixed(4);
+   const ack=await ask3('confirm battery factor '+val,/^\[BATTERY\] SAVED factor=/);
+   if(Number(ack.split('factor=')[1].split(' ')[0])!==factorExpected)throw Error('Kayıt yanıtı farklı.');
+   const got=await ask3('battery?',/^\[BATTERY\] factor=/);
+   const n=factorNumber(got.split('=')[1]);factorValue=n;factorInput.value=String(n).replace('.',',');
+   if(n!==factorExpected)throw Error('Geri okuma farklı.');
+ }).then(()=>factorEnd('✓ Pil katsayısı kaydedildi ve doğrulandı.')).catch(e=>factorEnd('Kayıt doğrulanamadı. '+e.message));
+};
+window.unifiedConnectionUpdate=function(){const w=which();connect3(w);factorConnect(w);setText('topConn',w==='ble'?'BLE bağlı':w==='usb'?'USB bağlı':'Bağlı değil');U('topConn').classList.toggle('ok',!!w);U('topBle').disabled=!!w;U('topUsb').disabled=!!w;U('topDisconnect').disabled=!w;U('topPing').disabled=!w;setText('msgConnection',w?w.toUpperCase()+' • hazır':'Bağlı değil');document.querySelectorAll('.connection-needed').forEach(e=>e.disabled=!w||busy3);U('uDfuBle').disabled=w!=='ble'||busy3;U('uDfuUsb').disabled=w!=='usb'||busy3;};
 // Original code can call this while it is starting; defined here and referenced lazily.
-window.unifiedLine=function(line,source){
+window.unifiedLine=function(line,source){factorLine(line.trim(),source);
  const t=line.trim();if(!t)return;
  if(/^PONG\|TA1FM\|/.test(t))setText('topVersion',t.split('|').slice(2).join('|'));
  if(t.startsWith('TELEM|'))setText('tlState',t);
@@ -657,28 +1091,28 @@ function renderInbox(){
 function renderPreset(){const v=U('quickList').value.trim();const a=v?v.split('|').map(z=>z.trim()):[];setText('quickCount',a.length+' / 6 mesaj · '+v.length+' / 200 ASCII byte');setText('quickPreview',a.map((z,i)=>(i+1)+'. '+z).join('  ·  ')||'Liste boş')}
 async function readPreset(){await send('preset?');if(which()==='ble')await pause(550);for(let i=0;i<4;i++){await send('preset get '+i);if(which()==='ble')await pause(520)}}
 async function savePreset(){const raw=U('quickList').value.trim();const a=raw.split('|').map(x=>x.trim());const msg=a.join('|');const to=U('quickRecipient').value.trim().toUpperCase();if(!/^[A-Z0-9]{3,6}(-(?:[0-9]|1[0-5]))?$/.test(to))throw Error('Geçerli alıcı çağrı işareti gerekli');if(!raw||a.length>6||a.some(s=>!s||s.length>62||/[^\x20-\x7E]|[~{}]/.test(s))||msg.length>200)throw Error('En fazla 6 mesaj / 200 ASCII byte; mesaj başına en fazla 62 karakter');if(!confirm(to+' alıcısı için '+a.length+' hazır mesajı cihaza kaydedelim mi?'))return;
- if(which()==='ble')await send('cfg enable on');await send('preset begin '+to+' '+msg.length);for(let i=0;i<msg.length;i+=50)await send('preset part '+(i/50)+' '+msg.slice(i,i+50));await send('preset commit');setText('quickResult','Kaydetme gönderildi, PRESET|SAVED sonucu bekleniyor.');}
-async function notifySave(){const txt=U('notiPin').value.trim(),pin=txt===''?-1:Number(txt);if(!Number.isInteger(pin)||!(pin===-1||[6,8,33,34,39].includes(pin)))throw Error('İzin verilen pinler 6,8,33,34,39 veya boş');const buz=U('notiBuzzer').checked?1:0,wake=U('notiWake').checked?1:0,sec=+U('notiSeconds').value;if(buz&&pin<0)throw Error('Buzzer açıkken pin seçmelisin.');if(!confirm('GPIO '+pin+', Buzzer '+(buz?'açık':'kapalı')+', OLED '+(wake?'açık':'kapalı')+' '+sec+' sn kaydedilsin mi?'))return;if(which()==='ble')await send('cfg enable on');await send(`notify save ${pin} ${buz} ${wake} ${sec}`);setText('notiResult','Kaydediliyor; cihazın cevabı bekleniyor…');}
+ await guard3(async()=>{await ask3('preset begin '+to+' '+msg.length,/^PRESET\|BEGIN\|READY/);for(let i=0;i<msg.length;i+=50)await ask3('preset part '+(i/50)+' '+msg.slice(i,i+50),t=>t==='PRESET|PART|'+(i/50)+'|OK');await ask3('confirm preset commit',/^PRESET\|SAVED\|/)});setText('quickResult','✓ Hazır mesajlar doğrulandı.');}
+async function notifySave(){const txt=U('notiPin').value.trim(),pin=txt===''?-1:Number(txt);if(!Number.isInteger(pin)||!(pin===-1||[6,8,33,34,39].includes(pin)))throw Error('İzin verilen pinler 6,8,33,34,39 veya boş');const buz=U('notiBuzzer').checked?1:0,wake=U('notiWake').checked?1:0,sec=+U('notiSeconds').value;if(buz&&pin<0)throw Error('Buzzer açıkken pin seçmelisin.');if(!confirm('GPIO '+pin+', Buzzer '+(buz?'açık':'kapalı')+', OLED '+(wake?'açık':'kapalı')+' '+sec+' sn kaydedilsin mi?'))return;await guard3(()=>ask3('confirm notify save '+pin+' '+buz+' '+wake+' '+sec,/^NOTIFY\|SAVED\|/));setText('notiResult','✓ Bildirim ayarları doğrulandı.');}
 async function quickCmd(id,cmd,ask){U(id).addEventListener('click',()=>{if(ask&&!confirm(ask))return;send(cmd).catch(err)})}
 U('topBle').onclick=()=>{if(on())return;U('bleConnectBtn').click()};U('topUsb').onclick=()=>{if(on())return;U('connectBtn').click()};U('topDisconnect').onclick=()=>{if(which()==='ble')U('bleDisconnectBtn').click();else if(which()==='usb')U('disconnectBtn').click()};
 U('topPing').onclick=()=>send('ping').catch(err);
-U('topRead').onclick=()=>{if(which()==='ble')U('bleCfgReadBtn').click();else if(which()==='usb')U('readBtn').click();else err(Error('Cihaz bağlı değil'))};
-U('topSave').onclick=()=>{if(which()==='ble'){if(U('bleCfgSaveBtn').disabled){err(Error('BLE kaydı için önce Ayarları oku, ardından Sistem sekmesindeki BLE yazma iznini aç.'));return;}U('bleCfgSaveBtn').click();}else if(which()==='usb')U('saveBtn').click();else err(Error('Cihaz bağlı değil'))};
-U('bleSaveProxy').onchange=()=>{if(which()==='ble'){U('bleSaveToggle').checked=U('bleSaveProxy').checked;U('bleSaveToggle').dispatchEvent(new Event('change'))}else U('bleSaveProxy').checked=false};
+U('topRead').onclick=()=>{if(busy3)return;if(which()==='ble')U('bleCfgReadBtn').click();else if(which()==='usb')U('readBtn').click();else err(Error('Cihaz bağlı değil'))};
+U('topSave').onclick=()=>{if(which()==='ble'){if(U('bleCfgSaveBtn').disabled){err(Error('Önce ayarları cihazdan okuyun.'));return;}U('bleCfgSaveBtn').click();}else if(which()==='usb')U('saveBtn').click();else err(Error('Cihaz bağlı değil'))};
+
 U('uMsgText').oninput=()=>setText('uMsgLen',U('uMsgText').value.length+' / 62');
 U('uMsgInbox').onclick=()=>send('msg inbox').catch(err);U('uMsgStatus').onclick=()=>send('msg status').catch(err);quickCmd('uMsgCancel','msg cancel','Bekleyen RF tekrarlarını iptal edelim mi?');
 U('uMsgSend').onclick=async()=>{const to=U('uMsgTo').value.trim().toUpperCase(),txt=U('uMsgText').value.trim(),tries=U('uMsgTries').value;if(!/^[A-Z0-9]{3,6}(-(?:[0-9]|1[0-5]))?$/.test(to))return err(Error('Alıcı CALL-SSID geçersiz'));if(!txt||txt.length>62||/[^\x20-\x7E]|[|~{}]/.test(txt))return err(Error('Mesaj 1-62 ASCII karakter olmalı'));if(!confirm(to+' istasyonuna RF mesajı gönderilsin mi?\n'+txt))return;if(pendingOutgoing)return err(Error('Önceki mesaj için cihazın yanıtı bekleniyor.'));pendingOutgoing={to,body:txt};setText('uMsgState','Komut iletiliyor; MSG|QUEUED onayı bekleniyor.');try{await send((tries==='1'?'msg send ':tries==='2'?'msg send2 ':'msg send3 ')+to+' '+txt)}catch(e){pendingOutgoing=null;err(e)}};
 U('quickList').oninput=renderPreset;U('quickRead').onclick=()=>readPreset().catch(err);U('quickSave').onclick=()=>savePreset().catch(err);
 U('notiRead').onclick=()=>send('notify?').catch(err);U('notiSave').onclick=()=>notifySave().catch(err);quickCmd('bzTest','buzzer test');
 quickCmd('tlOn','telem on');quickCmd('tlOff','telem off');quickCmd('tlStateBtn','telem?');quickCmd('tlCancel','telem cancel');quickCmd('tlDefs','telem defs','Bu işlem üç gerçek RF tanım paketi gönderir. Devam?');
-U('uDfuUsb').onclick=()=>{if(which()!=='usb')return err(Error('USB bağlantısı gerekli'));if(confirm('Cihazı USB AdaDFU moduna alalım mı?'))send('dfu').catch(err)};
+U('uDfuUsb').onclick=()=>{if(which()!=='usb')return err(Error('USB bağlantısı gerekli'));if(confirm('Cihazı USB AdaDFU moduna alalım mı?'))send('confirm dfu').catch(err)};
 let ta1fmDfuBusy=false;
 U('uDfuBle').onclick=async()=>{
  if(which()!=='ble')return err(Error('BLE bağlantısı gerekli'));
  if(ta1fmDfuBusy)return;
- if(!bleLockOpen)return err(Error('Önce Sistem sekmesindeki Kaydetme açık anahtarını etkinleştirin.'));
+
  if(!confirm('Cihaz AdaDFU bootloader moduna yeniden başlayacak. Tek onayla ARM ve GO gönderilsin mi?'))return;
- ta1fmDfuBusy=true;U('uDfuBle').disabled=true;
+ ta1fmDfuBusy=true;U('uDfuBle').disabled=true;try{await guard3(async()=>{
  let armed=false;
  try{
    setText('dfuState','DFU ARM gönderiliyor; cihaz yanıtı bekleniyor...');
@@ -689,11 +1123,11 @@ U('uDfuBle').onclick=async()=>{
    armed=true;
    setText('dfuState','DFU ARMED alındı; GO otomatik gönderiliyor...');
    const startReplyPromise=bleWait('DFU|',9500);
-   await send('dfu go');
+   await send('confirm dfu go');
    const startReply=await startReplyPromise;
    if(startReply!=='DFU|STARTING|AdaDFU')throw Error('DFU GO başarısız: '+startReply);
    armed=false;
-   setText('dfuState','DFU STARTING onaylandı. Cihaz yeniden başlayınca Nordic DFU uygulamasında AdaDFU seçin.');
+   bleLockOpen=false;   setText('dfuState','DFU STARTING onaylandı. Cihaz yeniden başlayınca Nordic DFU uygulamasında AdaDFU seçin.');
  }catch(e){
    setText('dfuState','DFU hatası: '+(e?.message||e));
    err(e);
@@ -702,13 +1136,13 @@ U('uDfuBle').onclick=async()=>{
    ta1fmDfuBusy=false;
    U('uDfuBle').disabled=which()!=='ble';
  }
-};
+});}catch(e){ta1fmDfuBusy=false;err(e)}};
 for(const b of document.querySelectorAll('nav.tabs button'))b.addEventListener('click',()=>{const id=b.dataset.pane;document.querySelectorAll('nav.tabs button').forEach(x=>{x.setAttribute('aria-selected',String(x===b));x.tabIndex=x===b?0:-1});document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.pane!==id);});
 for(const id of ['topRead','topSave','uMsgInbox','uMsgStatus','uMsgCancel','uMsgSend','quickRead','quickSave','notiRead','notiSave','bzTest','tlOn','tlOff','tlStateBtn','tlCancel','tlDefs','uDfuUsb','uDfuBle'])U(id).classList.add('connection-needed');
 U('topTabSummary').textContent='AYARLARI DEĞİŞTİRMEDEN ÖNCE CİHAZDAN OKUYUN.';
 renderPreset();renderInbox();unifiedConnectionUpdate();
 // Existing 0.9.22 STABLE panel handlers remain the source for USB & BLE settings operations.
 // Polling only updates UI labels; it does not send messages or change tabs/connection.
-setInterval(()=>{unifiedConnectionUpdate();U('bleSaveProxy').checked=!!bleLockOpen;setText('readStateProxy',which()==='ble'?U('bleCfgState').textContent:which()==='usb'?U('readState').textContent:'Cihaz bağlı değil');},1100);
+setInterval(()=>{unifiedConnectionUpdate();setText('readStateProxy',which()==='ble'?U('bleCfgState').textContent:which()==='usb'?U('readState').textContent:'Cihaz bağlı değil');},1100);
 })();
 </script></main></body></html>
