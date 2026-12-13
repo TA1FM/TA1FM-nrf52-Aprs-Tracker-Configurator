@@ -12,7 +12,7 @@ USB seri monitöründe CR veya LF satır sonu kullanılabilir. Komut adları kü
 | `help` | USB'de tam liste; BLE'de yönlendirme |
 | `p`, `?` | Durum ve yardım; BLE çıktısı bağlantı tamponuyla sınırlı olabilir |
 | `ping`, `info`, `version?`, `live?` | Bağlantı, cihaz, sürüm ve canlı durum |
-| `c?` | Çağrı işareti |
+| `c?` | Çağrı işareti Göster |
 | `radio?`, `r`, `chip?`, `power?` | RF sayaçları, RX durumu, çip ve güç |
 | `b`, `g` | BME280 ve GPS durumu |
 | `battery?`, `battery factor?` | Pil ve kalibrasyon |
@@ -26,7 +26,7 @@ Aşağıdaki komutlarda onay öneki açıkça gösterilmiştir.
 
 | Komut | İşlev |
 |---|---|
-| `confirm c CALLSIGN` | Çağrı ve SSID |
+| `confirm c CALLSIGN` | Çağrı ve SSID Kaydeder |
 | `confirm a on` / `confirm a off` | Otomatik beacon |
 | `confirm f smart` / `confirm f fixed` | Konum modu |
 | `confirm i 1/3/5/10/15` | Sabit konum aralığı, dakika; tek değer girilir |
