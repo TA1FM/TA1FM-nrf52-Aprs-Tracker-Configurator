@@ -110,7 +110,7 @@ function maskBleSecret(s){return String(s).replace(/((?:confirm )?ble security f
 function note(s){s=maskBleSecret(s);const pre=$('log');pre.textContent+=(pre.textContent?'\n':'')+s; if(pre.textContent.length>55000)pre.textContent=pre.textContent.slice(-45000);if($("scroll3").checked)pre.scrollTop=pre.scrollHeight;}
 let stage3=false;
 let link3='',busy3=false,request3=null,log3=false,epoch3=0,liveBusy3=false;
-const kind3=()=>!bleConnecting&&bleServer?.connected?'ble':port?.readable?'usb':'';
+const kind3=()=>!bleConnecting&&bleFrameState==='active'&&bleServer?.connected?'ble':port?.readable?'usb':'';
 function report3(e){$('settingsStatus').textContent='⚠ '+e.message;note('⚠ '+e.message)}
 function wire3(c){
  if(backupRunning&&!/^(?:bk4 |confirm bk4 save$|cfg enable (?:on|off)$)/.test(c))return Promise.reject(Error('Yedek işlemi sürüyor.'));
@@ -668,6 +668,53 @@ const BLE_NUS_RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e'; // browser -> tracker (
 const BLE_NUS_TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e'; // tracker -> browser (NOTIFY)
 let bleDevice=null, bleServer=null, bleWriteChar=null, bleNotifyChar=null, bleConnecting=false;
 let bleTextPending='', bleCommandChain=Promise.resolve();
+let bleFrameState='idle',bleFrameExpected=0,bleFrameTxSeq=0,bleFrameRecent=new Map(),bleFrameError='';
+function streamCrc16(bytes){
+ let crc=0xffff;
+ for(const b of bytes){crc^=b<<8;for(let i=0;i<8;i++)crc=((crc&0x8000)?(crc<<1)^0x1021:crc<<1)&0xffff;}
+ return crc;
+}
+function frameHex(n){return n.toString(16).toUpperCase().padStart(4,'0');}
+function bleResetFrame(state='idle'){
+ bleFrameState=state;bleFrameExpected=bleFrameTxSeq=0;bleFrameRecent.clear();bleTextPending='';bleFrameError='';
+}
+function bleStreamFail(reason){
+ if(bleFrameState==='fault')return;
+ bleFrameState='fault';bleFrameError='BLE veri bütünlüğü hatası: '+reason+'. Yeniden bağlanıp ayarları tekrar okuyun.';
+ bleTextPending='';bleCfgCollect=null;bleDeviceSnapshot=null;bleSetLockClosed();
+ bleRejectWaiters(bleFrameError);if(request3?.source==='ble')request3.finish(bleFrameError);
+ bleNote('[BLE] '+bleFrameError);
+ if(bleServer?.connected){try{bleServer.disconnect();}catch{}}
+ bleSetConnection(false,bleFrameError);
+}
+// Each ATT notification has its own sequence and CRC; duplicate payloads with
+// different sequences are valid. Duplicate notifications with the same sequence
+// are ignored only when their entire contents match.
+function bleDecodeFrame(raw){
+ if(raw.length<7||raw.length>20||raw[0]!==0xA6||raw[1]!==0x5A){
+   if(bleFrameState==='negotiating')return null; // old pre-handshake text in flight
+   throw Error('çerçeve biçimi');
+ }
+ const end=raw.length-2,seq=raw[2]|(raw[3]<<8),crc=raw[end]|(raw[end+1]<<8);
+ if(streamCrc16(raw.subarray(0,end))!==crc)throw Error('CRC uyuşmuyor');
+ const key=Array.from(raw).join(',');
+ if(seq!==bleFrameExpected){
+   if(bleFrameRecent.get(seq)===key)return null;
+   throw Error('eksik veya sırası bozuk veri ('+bleFrameExpected+' / '+seq+')');
+ }
+ bleFrameRecent.set(seq,key);
+ if(bleFrameRecent.size>32)bleFrameRecent.delete(bleFrameRecent.keys().next().value);
+ bleFrameExpected=(seq+1)&0xffff;
+ return raw.subarray(4,end);
+}
+function bleEncodeCommand(command){
+ if(!/^[\x20-\x7e]{1,191}$/.test(command))throw Error('Komut 1–191 ASCII karakter olmalı.');
+ const seq=bleFrameTxSeq,body=new TextEncoder().encode(command);
+ const checked=new Uint8Array(body.length+2);checked[0]=seq&255;checked[1]=seq>>8;checked.set(body,2);
+ const payload=new TextEncoder().encode('F1 '+frameHex(seq)+' '+frameHex(streamCrc16(checked))+' '+command+'\n');
+ bleFrameTxSeq=(seq+1)&0xffff;
+ return payload;
+}
 function bleNote(line){
   line=maskBleSecret(line);const e=$('bleLog'); e.textContent+=(e.textContent?'\n':'')+line;
   if(e.textContent.length>12000)e.textContent=e.textContent.slice(-9000);
@@ -685,7 +732,7 @@ function bleSetConnection(connected,message){setTimeout(unifiedConnectionUpdate,
   $('bleHelp').classList.toggle('good',connected);
 }
 function bleLine(line){
-  const msg=line.trim(); if(!msg)return;
+  const msg=line.startsWith('PRESET|DATA|')?line:line.trim(); if(!msg)return;
   if(route3(msg,'ble'))return;bleNote('← '+msg);unifiedLine(msg,'ble');
   bleHandleResponse(msg);
   let m=msg.match(/^INFO\|([^|]+)\|(SX1262|SX1268)\|GPS=([01])\|SAT=(\d+)\|RF=(OK|ERR)\|BAT=(\d+(?:\.\d+)?)$/);
@@ -703,40 +750,56 @@ function bleLine(line){
   }
 }
 function bleOnValue(event){
-  const v=event.target.value;
-  // UART mesaji 18 baytlik BLE bildirimlerine bolunur. Satir sonuna kadar birlestir.
-  const raw=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
-  bleTextPending+=new TextDecoder().decode(raw);
-  const lines=bleTextPending.split(/\r\n|\n|\r/);
-  bleTextPending=lines.pop()||'';
-  for(const line of lines)bleLine(line);
-  if(bleTextPending.length>1024){bleNote('[UYARI] Eksik BLE satiri sifirlandi');bleTextPending='';}
+ if(event.target!==bleNotifyChar||!['negotiating','active'].includes(bleFrameState))return;
+ try{
+   const v=event.target.value;
+   const raw=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
+   const payload=bleDecodeFrame(raw);if(!payload)return;
+   bleTextPending+=new TextDecoder().decode(payload);
+   // CRLF may be split between two notifications. Only LF ends a line.
+   const lines=bleTextPending.split('\n');bleTextPending=lines.pop()||'';
+   for(const line of lines){
+     if(bleFrameState==='fault')return;
+     bleLine(line.replace(/\r$/,''));
+   }
+   if(bleTextPending.length>1024)throw Error('eksik satır');
+ }catch(e){bleStreamFail(e.message);}
 }
-function bleOnDisconnected(){
-  bleWriteChar=null; bleNotifyChar=null; bleServer=null; bleTextPending='';
-  bleDeviceSnapshot=null; bleCfgCollect=null;
+function bleOnDisconnected(event){
+  if(event&&event.target!==bleDevice)return;
+  const priorError=bleFrameError;
+  if(bleNotifyChar)bleNotifyChar.removeEventListener('characteristicvaluechanged',bleOnValue);
+  bleWriteChar=null;bleNotifyChar=null;bleServer=null;bleCommandChain=Promise.resolve();
+  bleResetFrame();
+  bleDeviceSnapshot=null;bleCfgCollect=null;
   bleSetLockClosed();
-  bleRejectWaiters('Bağlantı kesildi');
-  bleSetConnection(false,'Cihaz bağlantıyı kesti. Yeniden bağlanabilirsiniz.');
+  bleRejectWaiters(priorError||'Bağlantı kesildi');
+  if(request3?.source==='ble')request3.finish(priorError||'Bağlantı kesildi');
+  bleSetConnection(false,priorError||'Cihaz bağlantıyı kesti. Yeniden bağlanabilirsiniz.');
   bleNote('[BLE] Bağlantı kesildi');
 }
 async function bleSend(command){
   if(!bleWriteChar||!bleServer?.connected)throw Error('Bluetooth bağlı değil.');
-  // NUS varsayilan ATT MTU ile tam uyum icin komutlar 18-bayt parcali yazilir.
-  const payload=new TextEncoder().encode(command+'\n');
+  const ch=bleWriteChar,server=bleServer;
+  const check=()=>{if(ch!==bleWriteChar||server!==bleServer||!server.connected||bleFrameState==='fault')throw Error('Bluetooth bağlantısı değişti.');};
   const send=async()=>{
-    for(let pos=0;pos<payload.length;pos+=18){
-      const part=payload.slice(pos,pos+18);
-      if(bleWriteChar.properties.writeWithResponse && bleWriteChar.writeValueWithResponse){
-        await bleWriteChar.writeValueWithResponse(part);
-      }else if(bleWriteChar.properties.writeWithoutResponse && bleWriteChar.writeValueWithoutResponse){
-        await bleWriteChar.writeValueWithoutResponse(part);
-      }else{
-        await bleWriteChar.writeValue(part);
+    check();
+    let payload;
+    if(bleFrameState==='active')payload=bleEncodeCommand(command);
+    else if(bleFrameState==='negotiating'&&command==='stream frame1')payload=new TextEncoder().encode(command+'\n');
+    else throw Error('FRAME1 doğrulaması tamamlanmadı.');
+    try{
+      for(let pos=0;pos<payload.length;pos+=18){
+        check();
+        const part=payload.slice(pos,pos+18);
+        if(ch.properties.writeWithResponse&&ch.writeValueWithResponse)await ch.writeValueWithResponse(part);
+        else if(ch.properties.writeWithoutResponse&&ch.writeValueWithoutResponse)await ch.writeValueWithoutResponse(part);
+        else await ch.writeValue(part);
+        if(pos+18<payload.length)await new Promise(r=>setTimeout(r,55));
       }
-      if(pos+18<payload.length) await new Promise(r=>setTimeout(r,55));
-    }
-    bleNote('→ '+(command.startsWith('cfg unlock ')?'cfg unlock ****':command));
+      check();
+      bleNote('→ '+(command.startsWith('cfg unlock ')?'cfg unlock ****':command));
+    }catch(e){if(ch===bleWriteChar&&server===bleServer)bleStreamFail(e.message);throw e;}
   };
   bleCommandChain=bleCommandChain.catch(()=>{}).then(send);
   return bleCommandChain;
@@ -764,15 +827,23 @@ $('bleConnectBtn').onclick=async()=>{
     const service=await bleServer.getPrimaryService(BLE_NUS_SERVICE);
     bleNotifyChar=await service.getCharacteristic(BLE_NUS_TX);
     bleWriteChar=await service.getCharacteristic(BLE_NUS_RX);
+    bleResetFrame('negotiating');bleCommandChain=Promise.resolve();
+    bleNotifyChar.removeEventListener('characteristicvaluechanged',bleOnValue);
     bleNotifyChar.addEventListener('characteristicvaluechanged',bleOnValue);
     $('bleHelp').textContent='PIN istenirse OLED veya USB seri çıktısındaki kodu girin. Daha önce eşleştirilmiş cihazda PIN gerekmez.';
     $('topConn').textContent='BLE eşleştirme bekleniyor';
     await bleNotifyChar.startNotifications();
-    bleTextPending='';
-    // Confirm actual protected RX/TX exchange before enabling the panel.
-    // PONG handled even during connecting by the existing notification path.
-    const pong=bleWait('PONG|TA1FM|',45000);pong.catch(()=>{});
-    try{await bleSend('ping');await pong;}catch(e){bleRejectWaiters(e.message);await pong.catch(()=>{});throw e;}
+    // The beta panel deliberately refuses the old unprotected byte stream.
+    const ready=bleWait('STREAM|FRAME1|READY',15000);ready.catch(()=>{});
+    try{await bleSend('stream frame1');await ready;}catch(e){
+      bleRejectWaiters(e.message);await ready.catch(()=>{});
+      throw Error('FRAME1 kurulamadı; düzeltilmiş BETA6 firmware gerekli. '+e.message);
+    }
+    if(bleFrameState!=='negotiating')throw Error('BLE bağlantısı değişti.');
+    bleFrameState='active';
+    const pong=bleWait('PONG|TA1FM|',15000);pong.catch(()=>{});
+    try{await bleSend('ping');const r=await pong;if(!/^PONG\|TA1FM\|V1\.3\.2_BETA6$/.test(r))throw Error('Firmware sürümü uyuşmuyor.');}
+    catch(e){bleRejectWaiters(e.message);await pong.catch(()=>{});throw e;}
     bleConnecting=false;
     bleSetConnection(true,'Bağlandı. Durum bilgisi bekleniyor…');
     bleNote('[BLE] '+(dev.name||'nRF52_Lora_Tracker')+' baglandi; TX NOTIFY acik');
@@ -803,7 +874,7 @@ let bleSaveBusy=false;
 let bleLockOpen=false;
 function bleSetLockClosed(){bleLockOpen=false;bleUpdateLockButtons()}
 function bleSetLockOpen(){bleLockOpen=true;bleUpdateLockButtons()}
-function bleUpdateLockButtons(){$('bleCfgSaveBtn').disabled=!bleServer?.connected||!bleDeviceSnapshot||bleSaveBusy;}
+function bleUpdateLockButtons(){$('bleCfgSaveBtn').disabled=bleFrameState!=='active'||!bleServer?.connected||!bleDeviceSnapshot||bleSaveBusy;}
 
 
 
@@ -875,20 +946,27 @@ function bleReadForm(data){
 }
 function bleHandleResponse(line){
  if(/^CFG\|BEGIN\|V[0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?$/.test(line)){
-   bleCfgCollect={};
+   bleCfgCollect=Object.create(null);bleDeviceSnapshot=null;bleUpdateLockButtons();
    $('bleCfgState').textContent='Bluetooth üzerinden ayarlar alınıyor…';
  }else if(line==='CFG|END' && bleCfgCollect){
    const data=bleCfgCollect;bleCfgCollect=null;
-   const required=['callsign','chip','direct','seq','comment','status','smart','oledDriver','oledSleep','txPower'];
-   if(required.some(k=>!(k in data))){
-     $('bleCfgState').textContent='⚠ BLE ayar cevabı eksik; tekrar oku.';
+   const required=[...bleEditableKeys,'direct','seq','smart'];
+   const validCall=/^(?:NOCALL|[A-Z0-9]{3,6}(?:-(?:[0-9]|1[0-5]))?)$/;
+   const validText=v=>typeof v==='string'&&/^[\x20-\x7E]{0,62}$/.test(v)&&!/[|~]/.test(v);
+   if(required.some(k=>!Object.hasOwn(data,k))||!validCall.test(data.callsign)||!validText(data.comment)||!validText(data.status)||
+     !/^\d+$/.test(data.seq)||!['SX1262','SX1268'].includes(data.chip)||!/^\d+(,\d+){5}$/.test(data.smart)){
+     $('bleCfgState').textContent='⚠ BLE ayar cevabı eksik veya geçersiz; tekrar oku.';
+     bleDeviceSnapshot=null;bleUpdateLockButtons();
    }else if(data.direct!=='ACTIVE'){
      $('bleCfgState').textContent='⚠ Direct Flash ACTIVE değil, yazma kapalı.';
      bleDeviceSnapshot=null;bleUpdateLockButtons();
    }else bleReadForm(data);
  }else if(line.startsWith('CFG|') && bleCfgCollect){
    const payload=line.slice(4),at=payload.indexOf('=');
-   if(at>0)bleCfgCollect[payload.slice(0,at)]=payload.slice(at+1);
+   if(at<=0)throw Error('geçersiz ayar satırı');
+   const key=payload.slice(0,at);
+   if(Object.hasOwn(bleCfgCollect,key))throw Error('tekrarlanan ayar alanı');
+   bleCfgCollect[key]=payload.slice(at+1);
   }else if(/^LOCK\|OPEN(?:\|\d+)?$/.test(line)){
    const seconds=line.split('|')[2]||'180';
    bleSetLockOpen(seconds);
@@ -933,8 +1011,8 @@ async function bleReadSettings(){
  bleDeviceSnapshot=null;bleCfgCollect=null;
  bleUpdateLockButtons();
  $('bleCfgState').textContent='BLE ayarları isteniyor…';
- const done=bleWait('CFG|END',18000);
- await bleSend('cfg?');await done;
+ const done=bleWait('CFG|END',22000);done.catch(()=>{});
+ try{await bleSend('cfg?');await done;}catch(e){bleRejectWaiters(e.message);throw e;}
  if(!bleDeviceSnapshot)throw Error('Ayar cevabı tam değil. Bağlantıyı ve sürümü kontrol edin.');
 }
 $('bleCfgReadBtn').onclick=()=>bleReadSettings().catch(e=>{
@@ -986,7 +1064,7 @@ const U=id=>document.getElementById(id);
 const on=()=>bleConnecting||!!port?.readable||!!bleServer?.connected;
 const which=()=>kind3();
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
-let unifiedPending={},inbox=[],outbox=[],pendingOutgoing=null,inboxExpected=null,lastPresetLength=0,seenParts=new Set(),parts=['','','',''];
+let unifiedPending={},inbox=[],outbox=[],pendingOutgoing=null,inboxExpected=null,lastPresetLength=0,lastPresetTo=null,seenParts=new Set(),parts=['','','',''];
 function setText(id,str){const e=U(id);if(e)e.textContent=str;}
 function send(cmd){if(backupRunning)return Promise.reject(Error('Yedek işlemi sürüyor.'));return which()==='ble'?bleSend(cmd):which()==='usb'?queue(cmd):Promise.reject(Error('Önce cihazı bağla.'))}
 function err(e){note('[PANEL] '+(e?.message||e));setText('settingsStatus',String(e?.message||e));}
@@ -1108,7 +1186,7 @@ U('bleSecClear').onclick=()=>bleSecSave(true);
 window.unifiedConnectionUpdate=function(){const w=which();connect3(w);factorConnect(w);bleSecConnect(w);bleSecUI();setText('topConn',w==='ble'?'BLE bağlı':w==='usb'?'USB bağlı':'Bağlı değil');if(bleConnecting)setText('topConn','BLE eşleştirme bekleniyor');U('topConn').classList.toggle('ok',!!w);U('topBle').disabled=!!w||bleConnecting;U('topUsb').disabled=!!w||bleConnecting;U('topDisconnect').disabled=!w;U('topPing').disabled=!w;setText('msgConnection',w?w.toUpperCase()+' • hazır':'Bağlı değil');document.querySelectorAll('.connection-needed').forEach(e=>e.disabled=!w||busy3);U('uDfuBle').disabled=w!=='ble'||busy3;U('uDfuUsb').disabled=w!=='usb'||busy3;};
 // Original code can call this while it is starting; defined here and referenced lazily.
 window.unifiedLine=function(line,source){factorLine(line.trim(),source);
- const t=line.trim();if(!t)return;
+ const t=line.startsWith('PRESET|DATA|')?line:line.trim();if(!t)return;
  if(/^PONG\|TA1FM\|/.test(t))setText('topVersion',t.split('|').slice(2).join('|'));
  if(t.startsWith('TELEM|'))setText('tlState',t);
  if(t.startsWith('NOTIFY|')){
@@ -1119,8 +1197,26 @@ window.unifiedLine=function(line,source){factorLine(line.trim(),source);
    U('notiSeconds').value=(t.match(/\|SEC=(15|30|60)/)||[])[1]||'30';
   }
  }
- if(t.startsWith('PRESET|INFO|')){ const to=(t.match(/\|TO=([^|]*)/)||[])[1]||'-';lastPresetLength=Number((t.match(/\|LEN=(\d+)/)||[])[1]||0);parts=['','','',''];seenParts.clear();U('quickRecipient').value=to==='-'?'':to;setText('quickResult',t);if(!lastPresetLength){U('quickList').value='';renderPreset()}}
- if(t.startsWith('PRESET|DATA|')){const m=t.match(/^PRESET\|DATA\|([0-3])\|(.*)$/);if(m){parts[+m[1]]=m[2];seenParts.add(+m[1]);if(seenParts.size===4){U('quickList').value=parts.join('').slice(0,lastPresetLength);renderPreset();setText('quickResult','Mesajlar cihazdan okundu.')}}}
+ if(t.startsWith('PRESET|INFO|')){
+   const m=t.match(/^PRESET\|INFO\|TO=([^|]*)\|LEN=(\d+)\|COUNT=(\d+)\|SEQ=(\d+)$/);
+   lastPresetTo=null;parts=['','','',''];seenParts.clear();
+   if(!m||Number(m[2])>200||Number(m[3])>6||!/^(-|[A-Z0-9]{3,6}(?:-(?:[0-9]|1[0-5]))?)$/.test(m[1])){
+     setText('quickResult','Hazır mesaj yanıtı geçersiz; yeniden okuyun.');return;
+   }
+   lastPresetTo=m[1];lastPresetLength=Number(m[2]);setText('quickResult','Hazır mesajlar okunuyor…');
+ }
+ if(t.startsWith('PRESET|DATA|')){
+   const m=t.match(/^PRESET\|DATA\|([0-3])\|(.*)$/);
+   if(m&&lastPresetTo!==null){
+     const i=+m[1];parts[i]=m[2];seenParts.add(i);
+     if(seenParts.size===4){
+       const combined=parts.join('');
+       if(combined.length!==lastPresetLength){setText('quickResult','Hazır mesaj uzunluğu uyuşmuyor; yeniden okuyun.');lastPresetTo=null;return;}
+       U('quickRecipient').value=lastPresetTo==='-'?'':lastPresetTo;U('quickList').value=combined;
+       renderPreset();setText('quickResult','Mesajlar cihazdan okundu.');lastPresetTo=null;
+     }
+   }
+ }
  if(t.startsWith('PRESET|SAVED|')||t.startsWith('PRESET|ERR|'))setText('quickResult',t);
  if(t.startsWith('MSG|INBOX|BEGIN|')){inbox=[];inboxExpected=Number(t.split('|')[3]);}
  if(t.startsWith('MSG|IN|')){const a=t.split('|');if(a.length>=6)inbox.push({from:a[3],id:a[4],body:a.slice(5).join('|')});}
