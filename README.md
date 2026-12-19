@@ -1,6 +1,15 @@
 # TA1FM nrf52 Tracker — USB + BLUETOOTH Kontrol Paneli
 
-## ✅ Güncel firmware: v1.3.1  (28 Kasım 2026)
+## ✅ Kararlı firmware: v1.3.1  (28 Kasım 2026)
+
+## 🧪 Güncel panel: v1.3.2 BETA5.3 uyumluluk güncellemesi (19 Aralık 2026)
+
+- Park sembolü overlay desteği (BETA5.2 / BETA5.3), ör. `P>`.
+- Noktalı firmware sürümleri için BK4 JSON yedekleme ve geri yükleme doğrulaması.
+- BME280 / BMP280 sensör açıklamaları (otomatik algılama firmware tarafından yapılır).
+- Eski firmware için normal `/` ve `\` park sembolleri korunur; overlay yalnızca destekli sürümlerde yazılır.
+
+[Firmware BETA5.3 dosyaları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi#-güncel-beta-v132-beta53--19-aralık-2026)
 
 **[🌐 Güncel USB/BLUETOOTH Kontrol Panelini Aç](https://ta1fm.github.io/TA1FM-nrf52-Aprs-Tracker-Configurator/)**
 
@@ -14,7 +23,7 @@
 - **APRS / GPS / Radyo:** SMART/FIXED beacon, Tracker/DIGI, sembol, SX1262/SX1268 ve RF ayarları.
 - **Mesajlar:** Gönderim ve ACK durumu, gelen kutusu, hazır mesajlar ve tarayıcı oturumu boyunca gönderim geçmişi.
 - **OLED / Bildirim:** Ekran, uyku, mesajla uyandırma ve isteğe bağlı buzzer.
-- **Telemetri:** Pil ve isteğe bağlı BME280 ölçümleri; BME280 yoksa pil telemetrisi korunur.
+- **Telemetri:** Pil ve isteğe bağlı BME280 / BMP280 ölçümleri (BMP280 desteği firmware BETA5.3 ile); sensör yoksa pil telemetrisi korunur.
 - **DFU:** Uyumlu cihazı BLE DFU moduna alma; firmware ZIP aktarımı **Nordic DFU uygulamasıyla** yapılır.
 - **Ayarlar:** Okuma, kaydetme ve JSON ayar yedeği.
 
