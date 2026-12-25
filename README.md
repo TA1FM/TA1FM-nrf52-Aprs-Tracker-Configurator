@@ -4,7 +4,7 @@
 
 **[🌐 Güncel USB/BLUETOOTH Kontrol Panelini Aç](https://ta1fm.github.io/TA1FM-nrf52-Aprs-Tracker-Configurator/)**
 
-**[📦 V1.3.2 STABLE firmware dosyaları ve sürüm notları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/tree/main/TA1FM_V1.3.2_STABLE)** · [Firmware Deposu](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi)
+**[📦 V1.3.2 STABLE Release — İndir](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/releases/tag/v1.3.2)** · [Sürüm notları](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi/tree/main/TA1FM_V1.3.2_STABLE) · [Firmware Deposu](https://github.com/TA1FM/nRF52-Lora-Aprs-Tracker-Digi)
 
 Yeni panel V1.3.2 STABLE ve BETA6 ile BLE PIN eşleştirmesi ve FRAME1 veri bütünlüğü protokolünü destekler. Park sembolü overlay, BK4 JSON yedekleme, BME280/BMP280 desteği ve diğer ayarlar korunur.
 
